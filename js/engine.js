@@ -10,6 +10,8 @@
   const MODES = ['classico', 'sosia', 'caos', 'livre'];
   const TIMES = [0, 60, 120, 180, 300, 480];
   const VOTINGS = ['apontar', 'secreta'];
+  // Nível da dica do impostor -> campo da palavra. Fácil é fácil para o impostor.
+  const HINT_FIELDS = { facil: 'f', medio: 'h', dificil: 'd' };
   const ROUNDS = [3, 5, 8, 0]; // rodadas de uma partida; 0 é sem fim
   const SURPRISE_EVERY = 3;
   const SURPRISES = [
@@ -60,6 +62,7 @@
       mode: 'classico',
       impostors: 'auto',
       hint: true,
+      hintLevel: 'medio',
       time: 180,
       voting: 'apontar',
       lastChance: true,
@@ -120,6 +123,7 @@
         ? Math.min(MAX_IMPOSTORS, Math.max(1, s.impostors))
         : 'auto',
       hint: bool('hint'),
+      hintLevel: has(HINT_FIELDS, s.hintLevel) ? s.hintLevel : base.hintLevel,
       time: TIMES.includes(s.time) ? s.time : base.time,
       voting: VOTINGS.includes(s.voting) ? s.voting : base.voting,
       lastChance: bool('lastChance'),
@@ -187,11 +191,15 @@
     return words.map((item) => text(item.w)).filter((w) => fold(w) !== fold(entry.w));
   }
 
-  // As dicas de uma palavra: lista nos temas do app, texto único nos temas do grupo.
-  const hintsOf = (entry) => [].concat(entry.h).map(text).filter(Boolean);
+  // As dicas de uma palavra no nível pedido: listas nos temas do app. Tema do grupo só tem h, texto único, e vale em todos os níveis.
+  function hintsOf(entry, level) {
+    const read = (field) => [].concat(entry[field]).map(text).filter(Boolean);
+    const list = has(HINT_FIELDS, level) ? read(HINT_FIELDS[level]) : [];
+    return list.length ? list : read('h');
+  }
   // Sorteia uma dica, sem repetir a última que saiu para a mesma palavra. dicas = { palavra: última dica }.
-  function pickHint(entry, dicas, rng) {
-    const all = hintsOf(entry);
+  function pickHint(entry, level, dicas, rng) {
+    const all = hintsOf(entry, level);
     const last = isObject(dicas) && has(dicas, text(entry.w)) ? dicas[text(entry.w)] : null;
     const fresh = all.filter((h) => h !== last);
     const list = fresh.length ? fresh : all;
@@ -227,7 +235,7 @@
       theme: { id: pool.id, nome: text(theme.nome) || pool.id, emoji: text(theme.emoji) },
       word: text(entry.w),
       decoy,
-      hint: pickHint(entry, dicas, rng),
+      hint: pickHint(entry, settings.hintLevel, dicas, rng),
     };
   }
 

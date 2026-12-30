@@ -314,6 +314,11 @@
     ['caos', 'Caos', 'Ninguém sabe quantos são os impostores.'],
     ['livre', 'Livre', 'Contem uma história em grupo. Alguém quer estragar.'],
   ];
+  const NIVEIS = {
+    facil: 'Ajuda bastante o impostor. Bom para crianças e novatos.',
+    medio: 'Ajuda o impostor a blefar, sem entregar.',
+    dificil: 'Quase não ajuda. O impostor sofre!',
+  };
   const segmentos = (name, options, value, label) => `
     <div class="segmentos${options.length > 4 ? ' quebra' : ''}" role="radiogroup" aria-labelledby="${label}">
       ${options.map(([v, t, off]) => `<label><input type="radio" name="${name}" value="${v}" ${String(v) === String(value) ? 'checked' : ''} ${off ? 'disabled' : ''}><span>${t}</span></label>`).join('')}
@@ -371,7 +376,10 @@
         ${segmentos('voting', [['apontar', 'Com o dedo'], ['secreta', 'Secreta']], voto, 'r-voto')}
         <p class="apoio">${voto === 'secreta' ? 'O celular passa e cada pessoa vota em segredo.' : 'A turma aponta junto e marca no celular.'}</p></div>
       ${livre ? '' : `<div class="cartao">
-        ${s.mode === 'sosia' ? '' : interruptor('hint', 'Dica para o impostor', 'Uma palavrinha para ajudar no blefe.', s.hint)}
+        ${s.mode === 'sosia' ? '' : `${interruptor('hint', 'Dica para o impostor', 'Uma palavrinha para ajudar no blefe.', s.hint)}
+        ${s.hint ? `<div class="nivel-dica"><h3 class="rotulo" id="r-nivel">Nível da dica</h3>
+          ${segmentos('hintLevel', [['facil', 'Fácil'], ['medio', 'Médio'], ['dificil', 'Difícil']], s.hintLevel, 'r-nivel')}
+          <p class="apoio">${NIVEIS[s.hintLevel]}</p></div>` : ''}`}
         ${interruptor('lastChance', 'Última chance', 'Pegaram todos os impostores? Eles ainda chutam a palavra.', s.lastChance)}
         ${interruptor('surprise', 'Rodada surpresa', 'A cada 3 rodadas, a dica tem uma regra maluca.', s.surprise)}</div>`}`;
     $('.rodape').innerHTML = `<button type="button" class="botao primario largo" data-acao="comecar" ${livre || ids.length ? '' : 'disabled'}>Começar</button>`;
@@ -1477,7 +1485,7 @@
       if (['hint', 'lastChance', 'surprise'].includes(name)) return ajustar({ [name]: checked });
       if (name === 'time' || name === 'rounds') return ajustar({ [name]: +value });
       if (name === 'impostors') return ajustar({ impostors: value === 'auto' ? 'auto' : +value });
-      if (name === 'mode' || name === 'voting') return ajustar({ [name]: value });
+      if (['mode', 'voting', 'hintLevel'].includes(name)) return ajustar({ [name]: value });
     }
     if (name === 'voto') $('[data-acao="confirmarVoto"]').disabled = false;
     if (name === 'acusado') $('[data-acao="acusar"]').disabled = false;
