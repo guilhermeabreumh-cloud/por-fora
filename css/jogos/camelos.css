@@ -1,0 +1,161 @@
+/* Camelôs: barraca laranja, uma metade para cada vendedor. Só transform e opacity se mexem. */
+.screen[data-screen^="camelos-"] { --fundo: #ff8142; }
+.screen[data-screen="camelos-venda"], .screen[data-screen="camelos-placar"] { --fundo: var(--manga); }
+
+.screen[data-screen^="camelos-"] .camelos-cena { width: min(100%, 48vh); aspect-ratio: 9 / 5; }
+.screen[data-screen^="camelos-"] .camelos-peca { width: min(44vw, 20vh, 180px); aspect-ratio: 16 / 13; }
+.screen[data-screen^="camelos-"] .camelos-resumo { text-align: center; text-wrap: balance; }
+
+/* ---------- vendedores ---------- */
+.screen[data-screen^="camelos-"] .camelos-vendedor {
+  position: relative; min-width: 0; padding: 12px 8px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0) 46%, rgba(27,16,48,.14)) var(--camelos-cor);
+  border: var(--contorno); border-radius: 24px;
+  box-shadow: inset 0 -5px 0 rgba(27,16,48,.18), 0 6px 0 var(--tinta), 0 12px 16px -6px rgba(27,16,48,.45);
+}
+.screen[data-screen^="camelos-"] .camelos-nome {
+  max-width: 100%; font-family: var(--f-titulo); font-weight: 900; font-synthesis: none;
+  /* a maior palavra do nome (--camelos-letras) cabe inteira na metade da tela */
+  font-size: min(clamp(19px, 5.8vw, 25px), calc((min(100vw, 480px) - 94px) / (var(--camelos-letras, 1) * 1.1)));
+  line-height: 1.05; overflow-wrap: anywhere; text-wrap: balance;
+}
+.screen[data-screen="camelos-ajustes"] .camelos-selo18 { align-self: center; background: var(--rosa); }
+
+.screen.camelos-vendido[data-screen="camelos-venda"] .topo .titulo { color: var(--branco); -webkit-text-stroke: 6px var(--tinta); paint-order: stroke fill; }
+
+/* ---------- na tampa, que é do app ---------- */
+.screen[data-screen="espiar"] .camelos-topo { grid-template-columns: 48px 1fr auto; }
+.screen[data-screen="espiar"] .camelos-corrigir { min-height: 48px; padding: 4px 10px 6px; font-size: 16px; }
+.screen[data-screen="espiar"]:has(.espiar.aberta) .camelos-corrigir { visibility: hidden; }
+
+/* ---------- a dupla ---------- */
+.screen[data-screen="camelos-dupla"] .camelos-duelo { position: relative; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.screen[data-screen="camelos-dupla"] .camelos-avatar { width: min(30vw, 18vh, 130px); }
+.screen[data-screen="camelos-dupla"] .camelos-contra { position: absolute; z-index: 1; left: 50%; top: 36%; width: 52px; height: 52px; margin: -26px; }
+.screen[data-screen="camelos-dupla"] .camelos-contra span {
+  display: grid; place-items: center; width: 100%; height: 100%; padding-bottom: 4px;
+  font-family: var(--f-titulo); font-weight: 900; font-synthesis: none; font-size: 36px; line-height: 1;
+  background: linear-gradient(180deg, #fff6a8, var(--manga)); border: var(--contorno); border-radius: 50%; box-shadow: var(--sombra-p);
+}
+.screen[data-screen="camelos-dupla"] .camelos-aviso { width: 100%; padding: 10px 14px; font-weight: 800; font-size: 16px; }
+
+/* ---------- pregão ---------- */
+.screen[data-screen="camelos-pregao"] .camelos-palco { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 4px var(--margem) 6px; }
+.screen[data-screen="camelos-pregao"] .camelos-metades { flex: 1 1 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 1fr 1fr; gap: 12px; }
+.screen[data-screen="camelos-pregao"] .camelos-avatar { flex: 0 1 150px; min-height: 34px; max-width: 100%; aspect-ratio: 1; }
+.screen[data-screen="camelos-pregao"] .camelos-avatar .avatar { width: 100%; height: 100%; }
+.screen[data-screen="camelos-pregao"] .camelos-nome { flex: none; }
+.screen[data-screen="camelos-pregao"] .camelos-vendedor { padding-bottom: 24px; transform: scale(.95); transition: transform .18s cubic-bezier(.3, 1.6, .5, 1); }
+/* a metade apagada fica no escuro; o nome continua legível por cima */
+.screen[data-screen="camelos-pregao"] .camelos-vendedor::after { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--tinta); opacity: .68; transition: opacity .14s; pointer-events: none; }
+.screen[data-screen="camelos-pregao"] .camelos-nome, .screen[data-screen="camelos-pregao"] .camelos-fala { position: relative; z-index: 2; color: var(--papel); }
+.screen[data-screen="camelos-pregao"] .camelos-vez { transform: none; }
+.screen[data-screen="camelos-pregao"] .camelos-vez::after { opacity: 0; }
+.screen[data-screen="camelos-pregao"] .camelos-vez .camelos-nome { color: var(--tinta); }
+.screen[data-screen="camelos-pregao"] .camelos-fala { flex: none; padding: 3px 12px 5px; font-family: var(--f-titulo); font-weight: 900; font-synthesis: none; font-size: 19px; line-height: 1.1; border-radius: 14px; }
+.screen[data-screen="camelos-pregao"] .camelos-vez .camelos-fala { background: var(--papel); color: var(--tinta); border: 3px solid var(--tinta); }
+.screen[data-screen="camelos-pregao"] .camelos-fita { display: none; }
+
+.screen[data-screen="camelos-pregao"] .camelos-tempo { flex: none; display: flex; align-items: center; justify-content: center; gap: 18px; }
+.screen[data-screen="camelos-pregao"] .relogio { flex: none; width: min(15vh, 112px); min-width: 0; }
+.screen[data-screen="camelos-pregao"] .relogio-texto .numero { font-size: 27px; }
+.screen[data-screen="camelos-pregao"] .relogio-texto small { font-size: 11px; line-height: 1.1; min-height: 0; }
+.screen[data-screen="camelos-pregao"] .camelos-tempo .linha-botoes { width: 150px; }
+.screen[data-screen="camelos-pregao"] [data-acao="maisTempo"] { display: none; } /* o pregão tem 40 s e pronto */
+.screen[data-screen="camelos-pregao"] .camelos-lembrete { flex: none; font-size: 16px; }
+
+/* ---------- venda ---------- */
+.screen[data-screen="camelos-venda"] .conteudo { gap: 10px; }
+.screen[data-screen="camelos-venda"] .candidato-corpo { background-color: var(--papel); }
+.screen[data-screen="camelos-venda"] .camelos-produtos .candidato-corpo { justify-content: space-between; gap: 8px; min-height: 112px; padding: 14px 8px 10px; }
+.screen[data-screen="camelos-venda"] .camelos-palavra { margin: auto 0; max-width: 100%; font-family: var(--f-titulo); font-weight: 900; font-synthesis: none; font-size: min(clamp(20px, 6.4vw, 27px), calc((min(100vw, 480px) - 94px) / (var(--camelos-letras, 1) * 1.1))); line-height: 1.04; overflow-wrap: anywhere; text-wrap: balance; }
+.screen[data-screen="camelos-venda"] .camelos-dono { display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; }
+.screen[data-screen="camelos-venda"] .camelos-dono .avatar { width: 32px; flex: none; }
+.screen[data-screen="camelos-venda"] .camelos-dono .nome { min-width: 0; font-size: min(15px, calc((min(100vw, 480px) - 172px) / (var(--camelos-letras, 1) * 1.16))); }
+.screen[data-screen="camelos-venda"] .camelos-compradores { gap: 14px 12px; margin-top: 6px; }
+.screen[data-screen="camelos-venda"] .camelos-compradores .candidato-corpo { flex-direction: row; justify-content: flex-start; gap: 6px; min-height: 60px; padding: 6px 5px; text-align: left; }
+.screen[data-screen="camelos-venda"] .camelos-compradores .avatar { width: 34px; flex: none; }
+.screen[data-screen="camelos-venda"] .camelos-compradores .nome { min-width: 0; font-size: min(14px, calc((min(100vw, 480px) - 162px) / (var(--camelos-letras, 1) * 1.16))); }
+.screen[data-screen="camelos-venda"] .camelos-produtos input:checked + .candidato-corpo { background-color: var(--lima); }
+.screen[data-screen="camelos-venda"] .camelos-produtos input:checked + .candidato-corpo::after { content: 'Vendido!'; }
+.screen[data-screen="camelos-venda"] .camelos-compradores input:checked + .candidato-corpo::after { content: 'Gritou!'; top: -14px; font-size: 13px; }
+.screen[data-screen="camelos-venda"] .linha-botoes { flex-wrap: wrap; gap: 10px 12px; }
+.screen[data-screen="camelos-venda"] .linha-botoes .botao { font-size: 16px; }
+.screen[data-screen="camelos-venda"] .camelos-volta { flex-basis: 100%; }
+
+/* ---------- escapou a palavra ---------- */
+.screen[data-screen="camelos-falou"] .camelos-culpa { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.screen[data-screen="camelos-falou"] .camelos-culpa .botao { flex-direction: column; gap: 6px; padding: 12px 8px; }
+.screen[data-screen="camelos-falou"] .camelos-culpa .camelos-avatar { width: min(24vw, 13vh, 96px); }
+
+.screen[data-screen="camelos-placar"] .cartao > .apoio { text-align: center; }
+
+@media (max-width: 350px) { /* nome comprido: o avatar cede lugar às letras */
+  .screen[data-screen="camelos-venda"] .camelos-dono.camelos-longo .avatar { display: none; }
+  .screen[data-screen="camelos-venda"] .camelos-dono.camelos-longo .nome { font-size: min(15px, calc((100vw - 94px) / (var(--camelos-letras, 1) * 1.16))); }
+  .screen[data-screen="camelos-venda"] .camelos-compradores .camelos-longo { gap: 4px; }
+  .screen[data-screen="camelos-venda"] .camelos-compradores .camelos-longo .avatar { width: 24px; }
+  .screen[data-screen="camelos-venda"] .camelos-compradores .camelos-longo .nome { font-size: min(14px, calc((100vw - 138px) / (var(--camelos-letras, 1) * 1.16))); }
+}
+@media (max-height: 640px) {
+  .screen[data-screen="camelos-ajustes"] .conteudo:has(.interruptor) .camelos-cena { display: none; }
+  .screen[data-screen="camelos-venda"] .linha-botoes { flex-wrap: nowrap; gap: 8px; }
+  .screen[data-screen="camelos-venda"] .linha-botoes .botao { flex: 1 1 0; padding-inline: 4px; font-size: 14px; }
+  .screen[data-screen="camelos-pregao"] .relogio-texto small { display: none; }
+  .screen[data-screen="camelos-dupla"] .camelos-cena { width: min(100%, 36vh); }
+  .screen[data-screen="camelos-dupla"] .camelos-aviso ~ .camelos-cena { display: none; }
+  .screen[data-screen="camelos-venda"] .camelos-produtos .candidato-corpo { min-height: 92px; padding-top: 8px; }
+  .screen[data-screen="camelos-placar"] .placar li { min-height: 40px; padding: 2px 0; }
+  .screen[data-screen="camelos-placar"] .placar .avatar { width: 34px; }
+}
+@media (max-height: 480px) { /* deitado */
+  .screen[data-screen="espiar"] .tampa .camelos-rotulo { display: none; }
+  .screen[data-screen="espiar"] .tampa .camelos-freguesia { display: block; }
+  .screen[data-screen="camelos-dupla"] .camelos-cena, .screen[data-screen="camelos-ajustes"] .camelos-cena, .screen[data-screen="camelos-falou"] .camelos-peca { display: none; }
+  .screen[data-screen="camelos-dupla"] .camelos-chamada { font-size: 20px; }
+  .screen[data-screen="camelos-pregao"] .topo { padding-block: 6px 2px; }
+  .screen[data-screen="camelos-pregao"] .camelos-palco { gap: 6px; }
+  .screen[data-screen="camelos-pregao"] .camelos-vendedor { padding: 5px 8px 16px; gap: 2px; }
+  .screen[data-screen="camelos-pregao"] .camelos-tempo .botao { min-height: 44px; }
+  .screen[data-screen="camelos-pregao"] .relogio { width: 72px; }
+  .screen[data-screen="camelos-pregao"] .relogio-texto .numero { font-size: 19px; }
+  .screen[data-screen="camelos-pregao"] .camelos-lembrete { display: none; }
+  .screen[data-screen="camelos-venda"] .rodape { flex-direction: row; align-items: center; }
+  .screen[data-screen="camelos-venda"] .rodape > .botao { flex: 0 1 38%; }
+  .screen[data-screen="camelos-venda"] .linha-botoes { flex: 1; width: auto; }
+  .screen[data-screen="camelos-placar"] .rodape { flex-direction: row; }
+  .screen[data-screen="camelos-placar"] .rodape .botao { flex: 1 1 0; width: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen[data-screen="camelos-dupla"][data-entra="avanca"] .camelos-vendedor:first-child { animation: camelos-chega-a .42s cubic-bezier(.3, 1.4, .5, 1); }
+  .screen[data-screen="camelos-dupla"][data-entra="avanca"] .camelos-vendedor:last-child { animation: camelos-chega-b .42s cubic-bezier(.3, 1.4, .5, 1); }
+  .screen[data-screen="camelos-dupla"][data-entra="avanca"] > .conteudo { animation: none; }
+  .screen[data-screen="camelos-pregao"]:is([data-entra="avanca"], [data-entra="volta"]) .camelos-metades { animation: camelos-abre .26s cubic-bezier(.2, .9, .3, 1.1); }
+  /* troca de vez: quem entra pula e estala o balão */
+  .screen[data-screen="camelos-pregao"] .camelos-trocou .camelos-vez .avatar { animation: camelos-pulo .42s ease-out; transform-origin: 50% 100%; }
+  .screen[data-screen="camelos-pregao"] .camelos-trocou .camelos-vez .camelos-fala { animation: camelos-estala .26s cubic-bezier(.3, 1.8, .5, 1) .08s backwards; }
+  /* VENDIDO!: a palavra do botão bate no alto e os produtos sentem */
+  .screen.camelos-vendido[data-entra="avanca"] > .topo { position: relative; z-index: 2; }
+  .screen.camelos-vendido[data-entra="avanca"] > .topo > .titulo { animation: camelos-bate .6s cubic-bezier(.4, 0, .3, 1); }
+  .screen.camelos-vendido[data-entra="avanca"] > .conteudo { animation: camelos-abalo .34s linear .13s; }
+  .screen[data-screen="camelos-dupla"] .camelos-contra span { animation: camelos-pulsa 1.4s ease-in-out infinite; }
+  .screen[data-screen="camelos-pregao"] .camelos-vez .camelos-avatar { animation: camelos-pregoa .8s ease-in-out infinite; }
+  /* a fita encolhe durante os 4 segundos da vez */
+  .screen[data-screen="camelos-pregao"] .camelos-vez .camelos-fita {
+    display: block; position: absolute; left: 10px; right: 10px; bottom: 9px; height: 9px; border: 2.5px solid var(--tinta); border-radius: 9px;
+    background: var(--rosa); transform-origin: 0 50%; animation: camelos-escoa 4s linear both;
+  }
+  .screen[data-screen="camelos-pregao"] .camelos-parado * { animation-play-state: paused; }
+}
+@keyframes camelos-chega-a { from { opacity: 0; transform: translateX(-60%) rotate(-8deg); } }
+@keyframes camelos-chega-b { from { opacity: 0; transform: translateX(60%) rotate(8deg); } }
+@keyframes camelos-pulsa { 50% { transform: scale(1.14) rotate(8deg); } }
+@keyframes camelos-pregoa { 0%, 100% { transform: rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
+@keyframes camelos-escoa { to { transform: scaleX(0); } }
+@keyframes camelos-abre { from { opacity: .25; transform: scale(.9); } }
+@keyframes camelos-pulo { 0% { transform: scale(1.12, .84); } 45% { transform: translateY(-3%) scale(.96, 1.03); } 78% { transform: scale(1.05, .95); } 100% { transform: none; } }
+@keyframes camelos-estala { from { opacity: 0; scale: .4; } }
+@keyframes camelos-bate { 0% { opacity: 0; transform: translateY(32vh) scale(3.4) rotate(4deg); animation-timing-function: ease-in; } 22% { opacity: 1; transform: translateY(32vh) scale(2.2) rotate(-8deg); } 32% { transform: translateY(32vh) scale(2.4) rotate(-8deg); } 60% { transform: translateY(32vh) scale(2.35) rotate(-8deg); } 100% { transform: none; } }
+@keyframes camelos-abalo { 0%, 100% { transform: none; } 18% { transform: translate(-6px, 6px); } 42% { transform: translate(5px, -4px); } 66% { transform: translate(-3px, 2px); } }

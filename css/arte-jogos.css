@@ -1,0 +1,60 @@
+/* Por Fora: arte dos jogos novos (arte-jogos.js). Só transform e opacity.
+   Cada grupo aj-* é desenhado em volta da própria origem: o pivô é o 0,0 local ("view-box").
+   O quadro 0% é a pose parada; quem pede menos movimento vê o desenho completo, sem animação. */
+
+.cartaz-jogo, .cena-jogo, .peca-jogo { display: block; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.cena-jogo, .peca-jogo { overflow: visible; }
+:is(.cartaz-jogo, .cena-jogo, .peca-jogo) [class^="aj-"] { transform-box: view-box; transform-origin: 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aj-gira       { animation: aj-gira 5s linear infinite; }
+  .aj-roda       { animation: aj-gira 3s linear infinite; }
+  .aj-grita      { animation: aj-grita 2.4s ease-in-out infinite; }
+  .aj-duelo      { animation: aj-duelo 2.4s ease-in-out infinite; }
+  .aj-berra      { animation: aj-berra 1.2s ease-out infinite; }
+  .aj-segura     { animation: aj-segura 4.2s ease-in-out infinite; }
+  .aj-pisca-olho { animation: aj-pisca-olho 4.8s linear infinite; }
+  .aj-topete     { animation: aj-topete 3.6s ease-in-out infinite; }
+  .aj-oculos     { animation: aj-oculos 4.2s ease-in-out infinite; }
+  .aj-pendura    { animation: aj-pendura 2.2s ease-in-out infinite; }
+  .aj-suor       { animation: aj-suor 2.8s ease-in infinite; }
+  .aj-flutua     { animation: aj-flutua 3.6s ease-in-out infinite; }
+  .aj-luz        { animation: aj-luz 2.8s ease-in-out infinite; }
+  .aj-brilha     { animation: aj-brilha 2.6s ease-in-out infinite; }
+  .aj-espia      { animation: aj-espia 3.8s ease-in-out infinite; }
+  .aj-olha       { animation: aj-olha 5s ease-in-out infinite; }
+  .aj-tampa      { animation: aj-tampa 3.8s ease-in-out infinite; }
+  .aj-gaveta     { animation: aj-gaveta 3.8s ease-in-out infinite; }
+  .aj-fareja     { animation: aj-fareja 2.6s ease-in-out infinite; }
+  .aj-anda       { animation: aj-anda 1.4s ease-in-out infinite; }
+  .aj-vento      { animation: aj-vento 1.4s ease-in-out infinite; }
+  .aj-pulsa      { animation: aj-pulsa 2s ease-in-out infinite; }
+  .aj-carimba    { animation: aj-carimba .42s cubic-bezier(.3, 0, .5, 1) both; } /* bate uma vez, ao aparecer */
+
+  .aj-d1 { animation-delay: -.8s; }
+  .aj-d2 { animation-delay: -1.2s; }
+  .aj-gira.aj-d1 { animation-direction: reverse; }
+}
+
+@keyframes aj-gira { to { transform: rotate(360deg); } }
+@keyframes aj-grita { 0%, 50%, 100% { transform: none; } 10%, 30% { transform: rotate(-2.5deg) scale(1.035); } 20%, 40% { transform: rotate(2deg) scale(1.02); } }
+@keyframes aj-duelo { 0%, 100% { transform: none; } 50% { transform: rotate(3deg); } }
+@keyframes aj-berra { 0%, 100% { transform: none; opacity: 1; } 55% { transform: translateX(3px) scale(1.12); opacity: .35; } }
+@keyframes aj-segura { 0%, 40%, 100% { transform: none; } 48%, 60% { transform: rotate(-.9deg) scale(1.015); } 54%, 66% { transform: rotate(.9deg) scale(1.015); } }
+@keyframes aj-pisca-olho { 0%, 90%, 96%, 100% { transform: none; } 93% { transform: scaleY(.12); } }
+@keyframes aj-topete { 0%, 100% { transform: none; } 50% { transform: rotate(5deg); } }
+@keyframes aj-oculos { 0%, 100% { transform: none; } 50% { transform: translateY(4px) rotate(-2deg); } }
+@keyframes aj-pendura { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+@keyframes aj-suor { 0%, 100% { transform: none; opacity: 1; } 65% { transform: translateY(7px); opacity: 1; } 82% { transform: translateY(13px); opacity: 0; } 83% { transform: translateY(-3px); opacity: 0; } }
+@keyframes aj-flutua { 50% { transform: translateY(-4px) rotate(1.5deg); } }
+@keyframes aj-luz { 50% { opacity: .5; } }
+@keyframes aj-brilha { 0%, 100% { transform: none; opacity: 1; } 50% { transform: scale(.45) rotate(45deg); opacity: .5; } }
+@keyframes aj-espia { 0%, 100% { transform: none; } 45%, 60% { transform: translateY(4px) rotate(-2deg); } }
+@keyframes aj-olha { 0%, 35%, 100% { transform: none; } 45%, 65% { transform: translateX(-2.4px); } }
+@keyframes aj-tampa { 0%, 100% { transform: none; } 45%, 60% { transform: rotate(4deg); } }
+@keyframes aj-gaveta { 0%, 100% { transform: none; } 45%, 60% { transform: translateX(5px); } }
+@keyframes aj-fareja { 0%, 45%, 100% { transform: none; } 52%, 68%, 84% { transform: translate(-1px, -1.4px) scale(1.06); } 60%, 76% { transform: scale(.98); } }
+@keyframes aj-anda { 0%, 100% { transform: none; } 50% { transform: translateY(-3px) rotate(1.5deg); } }
+@keyframes aj-vento { 0%, 100% { transform: none; opacity: 1; } 50% { transform: translateX(-4px); opacity: .5; } }
+@keyframes aj-pulsa { 50% { transform: scale(1.06); } }
+@keyframes aj-carimba { 0% { transform: scale(1.7) rotate(9deg); opacity: 0; } 60% { transform: scale(.95); opacity: 1; } 100% { transform: none; } }

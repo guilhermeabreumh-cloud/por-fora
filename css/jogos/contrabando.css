@@ -1,0 +1,144 @@
+/* Contrabando: balcão da alfândega. */
+.screen[data-screen^="contrabando-"] { --fundo: var(--cor, #b288ff); }
+.screen[data-screen^="contrabando-"] .apoio-forte { color: var(--tinta); }
+
+/* a cena ocupa só o que sobra */
+.screen[data-screen^="contrabando-"] .contrabando-cena { position: relative; flex: 1 1 0; width: 100%; min-height: 0; max-height: 230px; }
+.screen[data-screen^="contrabando-"] .contrabando-cena > svg { position: absolute; inset: 0; }
+
+.screen[data-screen^="contrabando-"] .contrabando-pergunta { padding: 20px 16px 22px; }
+.screen[data-screen^="contrabando-"] .contrabando-pergunta p {
+  font-family: var(--f-titulo); font-weight: 900; font-synthesis: none; font-size: clamp(25px, 8vw, 32px); line-height: 1.12;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.screen[data-screen^="contrabando-"] .contrabando-pergunta.menor { padding: 14px 14px 16px; }
+.screen[data-screen^="contrabando-"] .contrabando-pergunta.menor p { font-size: 21px; }
+
+/* passe o celular */
+.screen[data-screen="contrabando-alfandega"] .contrabando-passe-avatar { width: min(52vw, 30vh, 220px); }
+.screen[data-screen="contrabando-alfandega"] .contrabando-passe {
+  max-width: 100%; padding: 8px 20px 10px; text-align: center; transform: rotate(-2deg);
+  background: var(--papel); border: var(--contorno); border-radius: var(--torto-a); box-shadow: var(--sombra);
+  font-size: min(clamp(38px, 12vw, 52px), calc((min(100vw, 480px) - 84px) / (var(--contrabando-letras, 1) * .62)));
+}
+.screen[data-screen="contrabando-preparo"] .relogio { width: min(34vw, 19vh, 150px); min-width: 0; }
+.screen[data-screen="contrabando-preparo"] .relogio-texto .numero { font-size: 32px; }
+.screen[data-screen="contrabando-preparo"] .relogio-texto small { font-size: 12px; }
+
+/* balcão dos carimbos */
+.screen[data-screen^="contrabando-"] .contrabando-balcao { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.screen[data-screen^="contrabando-"] .contrabando-balcao > .cartao { width: 100%; }
+.screen[data-screen^="contrabando-"] .contrabando-regra { font-size: 17px; line-height: 1.3; }
+.screen[data-screen^="contrabando-"] .contrabando-regra > * + * { margin-top: 4px; }
+.screen[data-screen^="contrabando-"] .contrabando-regra strong { font: 900 22px/1.1 var(--f-titulo); font-synthesis: none; }
+.screen[data-screen="contrabando-carimbos"] .relogio { width: min(40vw, 21vh, 170px); min-width: 0; }
+.screen[data-screen="contrabando-carimbos"] .relogio-texto .numero { font-size: 34px; }
+.screen[data-screen="contrabando-carimbos"] .relogio-texto small { font-size: 13px; }
+.screen[data-screen^="contrabando-"] .contrabando-carimbos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+.screen[data-screen^="contrabando-"] .contrabando-carimbos button {
+  flex: 0 1 calc((100% - 16px) / 3); max-width: 124px; min-height: 60px; padding: 2px; border: 0; border-radius: 16px; background: none; cursor: pointer;
+  transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), opacity .16s;
+}
+.screen[data-screen^="contrabando-"] .contrabando-carimbos button[aria-pressed="true"] { opacity: .32; transform: scale(.82) rotate(-6deg); }
+.screen[data-screen^="contrabando-"] .contrabando-cheia {
+  min-height: 48px; padding: 4px 14px; border: 0; border-radius: 12px; background: none; color: var(--tinta); font-size: 16px; font-weight: 800; cursor: pointer;
+}
+.screen[data-screen^="contrabando-"] .contrabando-cheia[aria-pressed="true"] { background: var(--manga); border: 3px solid var(--tinta); }
+
+/* a mala abre */
+.screen[data-screen^="contrabando-"] .contrabando-segredo { position: relative; overflow: hidden; text-align: center; } /* o suspense cresce ao sumir: não pode alargar o miolo */
+.screen[data-screen^="contrabando-"] .contrabando-segredo > * + * { margin-top: 0; }
+.screen[data-screen^="contrabando-"] .palavra-revelada { font-size: clamp(34px, 12vw, 46px); }
+.screen[data-screen^="contrabando-"] .contrabando-suspense {
+  position: absolute; inset: 0; display: grid; place-items: center; opacity: 0;
+  font-family: var(--f-titulo); font-weight: 900; font-synthesis: none; font-size: 27px;
+}
+.screen[data-screen^="contrabando-"] .contrabando-depois.subtitulo { text-align: center; }
+.screen[data-screen^="contrabando-"] .candidatos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; }
+.screen[data-screen^="contrabando-"] .candidato-corpo { min-height: 96px; padding: 8px 4px; font-size: 15px; }
+.screen[data-screen^="contrabando-"] .candidato-corpo .avatar { width: 50px; }
+.screen[data-screen^="contrabando-"] .candidato > input:checked + .candidato-corpo { background-color: var(--lima); }
+.screen[data-screen^="contrabando-"] .candidato > input:checked + .candidato-corpo::after { content: 'Acertou'; font-size: 13px; }
+
+/* placar parcial */
+.screen[data-screen^="contrabando-"] .contrabando-impacto { width: min(58vw, 26vh, 240px); }
+.screen[data-screen^="contrabando-"] .contrabando-impacto svg { width: 100%; height: auto; }
+.screen[data-screen="contrabando-parcial"] .cartao { padding-block: 6px 8px; }
+.screen[data-screen="contrabando-parcial"] .placar li { min-height: 42px; padding: 3px 0; }
+.screen[data-screen="contrabando-parcial"] .placar .avatar { width: 34px; }
+
+@media (max-height: 640px) {
+  .screen[data-screen^="contrabando-"] .conteudo { padding-bottom: 14px; }
+  .screen[data-screen^="contrabando-"] .contrabando-regra { font-size: 15px; }
+  .screen[data-screen^="contrabando-"] .contrabando-regra strong { font-size: 19px; }
+  .screen[data-screen="contrabando-carimbos"] .relogio { width: 108px; }
+  .screen[data-screen="contrabando-carimbos"] .relogio-texto .numero { font-size: 27px; }
+  .screen[data-screen="contrabando-carimbos"] .relogio-texto small { font-size: 12px; }
+  .screen[data-screen^="contrabando-"] .contrabando-impacto { width: 128px; }
+  .screen[data-screen^="contrabando-"] .contrabando-carimbos { gap: 6px; }
+  .screen[data-screen^="contrabando-"] .contrabando-carimbos button:first-child:nth-last-child(n+4), .screen[data-screen^="contrabando-"] .contrabando-carimbos button:first-child:nth-last-child(n+4) ~ button { flex-basis: calc((100% - 24px) / 5); }
+  .screen[data-screen="contrabando-parcial"] .placar li:nth-child(n+4) { display: none; }
+}
+@media (max-width: 350px) {
+  .screen[data-screen^="contrabando-"] .candidatos { gap: 12px 7px; }
+  .screen[data-screen="contrabando-revelada"] .conteudo { gap: 9px; padding-top: 4px; }
+  .screen[data-screen^="contrabando-"] .candidato-corpo { padding-inline: 2px; font-size: 13.5px; }
+}
+@media (max-height: 480px) { /* deitado: desenho de um lado, texto do outro */
+  .screen[data-screen="contrabando-alfandega"] .conteudo { gap: 6px; }
+  .screen[data-screen="contrabando-alfandega"] .contrabando-passe-avatar { width: 96px; }
+  .screen[data-screen="contrabando-alfandega"] .contrabando-passe { font-size: min(34px, calc(396px / (var(--contrabando-letras, 1) * .62))); }
+  .screen[data-screen="contrabando-preparo"] .conteudo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: 8px 14px; }
+  .screen[data-screen="contrabando-preparo"] .conteudo::before, .screen[data-screen="contrabando-preparo"] .conteudo::after { content: none; }
+  .screen[data-screen="contrabando-preparo"] .conteudo > :not(.relogio) { grid-column: 2; }
+  .screen[data-screen="contrabando-preparo"] .relogio { grid-area: 1 / 1 / 4 / 2; width: 104px; }
+  .screen[data-screen="contrabando-preparo"] .relogio-texto .numero { font-size: 25px; }
+  .screen[data-screen="contrabando-preparo"] .relogio-texto small { display: none; }
+  .screen[data-screen^="contrabando-"] .contrabando-cena { display: none; }
+  .screen[data-screen^="contrabando-"] .contrabando-lado { flex-direction: row; align-items: center; justify-content: center; }
+  .screen[data-screen^="contrabando-"] .contrabando-lado::before, .screen[data-screen^="contrabando-"] .contrabando-lado::after { content: none; }
+  .screen[data-screen^="contrabando-"] .contrabando-lado > * { margin-block: auto; }
+  .screen[data-screen^="contrabando-"] .contrabando-lado > .cartao, .screen[data-screen^="contrabando-"] .contrabando-balcao { flex: 1 1 0; width: auto; min-width: 0; }
+  .screen[data-screen^="contrabando-"] .contrabando-pergunta { padding: 10px 14px 12px; }
+  .screen[data-screen^="contrabando-"] .contrabando-pergunta p { font-size: 23px; }
+  .screen[data-screen^="contrabando-"] .conteudo { gap: 9px; }
+  .screen[data-screen^="contrabando-"] .contrabando-lado { gap: 14px; }
+  .screen[data-screen="contrabando-carimbos"] .contrabando-balcao { gap: 6px; }
+  .screen[data-screen="contrabando-carimbos"] .contrabando-regra { padding: 8px 10px; }
+  .screen[data-screen="contrabando-carimbos"] .contrabando-carimbos button { min-height: 48px; max-width: 84px; }
+  .screen[data-screen="contrabando-revelada"] .conteudo { display: grid; grid-template: auto 1fr / 40% minmax(0, 1fr); gap: 8px 14px; }
+  .screen[data-screen="contrabando-revelada"] .contrabando-segredo { grid-row: 1 / 3; align-self: start; position: sticky; top: 0; padding-inline: 8px; }
+  .screen[data-screen="contrabando-revelada"] .palavra-revelada { font-size: 26px; }
+  .screen[data-screen="contrabando-revelada"] .candidatos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screen[data-screen="contrabando-revelada"] .candidato-corpo { min-height: 70px; padding-block: 4px; }
+  .screen[data-screen="contrabando-revelada"] .candidato-corpo .avatar { width: 36px; }
+  .screen[data-screen^="contrabando-"] .rodape { flex-direction: row; }
+  .screen[data-screen^="contrabando-"] .rodape .botao { flex: 1 1 0; width: auto; min-height: 50px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* pego: o carimbo bate. Passou: a mala atravessa a tela. Não falou: o Zé só aparece. */
+  .screen[data-screen="contrabando-parcial"][data-entra="avanca"] .contrabando-pego { animation: contrabando-bate .5s cubic-bezier(.3, 0, .4, 1); transform-origin: 50% 12%; }
+  .screen[data-screen="contrabando-parcial"][data-entra="avanca"] .contrabando-pego + .contrabando-balcao { animation: contrabando-treme .34s linear .27s; }
+  .screen[data-screen="contrabando-parcial"][data-entra="avanca"] .contrabando-passou { animation: contrabando-passa .7s cubic-bezier(.2, .7, .3, 1); }
+  .screen[data-screen="contrabando-parcial"][data-entra="avanca"] .contrabando-calou { animation: contrabando-surge .3s ease-out; }
+  .screen[data-screen="contrabando-parcial"][data-entra="avanca"] > .conteudo { animation: none; }
+  .screen[data-screen^="contrabando-"] .contrabando-suspense { animation: contrabando-suspense .56s linear both; }
+  .screen[data-screen^="contrabando-"] .contrabando-abrindo .contrabando-palavra { animation: contrabando-pula .36s cubic-bezier(.2, 1.3, .4, 1.2) .52s both; }
+  /* o desenho do carimbo só bate quando a tela chega, e não junto com o impacto */
+  .screen[data-screen="contrabando-carimbos"]:not([data-entra="avanca"]) .aj-carimba, .screen[data-screen="contrabando-parcial"] .aj-carimba { animation: none; }
+  /* passe o celular, pergunta trocada, carimbo gasto, mala cheia */
+  .screen[data-screen="contrabando-alfandega"][data-entra="avanca"] .contrabando-passe-avatar { animation: contrabando-chega .42s cubic-bezier(.3, .1, .4, 1); transform-origin: 50% 90%; }
+  .screen[data-screen="contrabando-preparo"][data-entra="mesma"] .contrabando-pergunta { animation: contrabando-troca .3s cubic-bezier(.3, 1.5, .5, 1); }
+  .screen[data-screen="contrabando-carimbos"] .contrabando-bateu svg { animation: contrabando-carimba .28s cubic-bezier(.4, 0, .6, 1); }
+  .screen[data-screen="contrabando-carimbos"][data-entra="mesma"] .contrabando-carimbos:has(+ [aria-pressed="true"]) button:nth-last-child(-n+2) { animation: contrabando-troca .3s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+}
+@keyframes contrabando-bate { 0% { transform: scale(2) rotate(-10deg); opacity: 0; } 55% { transform: scale(.86) rotate(3deg); opacity: 1; } 78% { transform: scale(1.07) rotate(-1deg); } 100% { transform: none; opacity: 1; } }
+@keyframes contrabando-treme { 0%, 100% { transform: none; } 20% { transform: translate(-6px, 4px); } 45% { transform: translate(5px, -3px); } 70% { transform: translate(-3px, 2px); } }
+@keyframes contrabando-suspense { 0% { opacity: 0; transform: scale(.8); } 12% { opacity: 1; transform: none; } 30%, 50%, 70% { transform: translateX(-5px) rotate(-2deg); } 40%, 60%, 80% { transform: translateX(5px) rotate(2deg); } 92% { opacity: 1; transform: scale(1.18); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes contrabando-pula { from { opacity: 0; transform: scale(.3) rotate(-6deg); } to { opacity: 1; transform: none; } }
+@keyframes contrabando-surge { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes contrabando-passa { 0% { transform: translateX(-110vw) rotate(-6deg); } 55% { transform: translateX(16px) rotate(5deg); } 75% { transform: translateX(-6px) rotate(-3deg); } 100% { transform: none; } }
+@keyframes contrabando-chega { 0% { opacity: 0; transform: translateY(26px) scale(.7); } 45% { opacity: 1; transform: translateY(-14px) scale(.96, 1.08); } 72% { transform: scale(1.08, .92); } 100% { transform: none; } }
+@keyframes contrabando-troca { from { opacity: 0; scale: .7; rotate: -5deg; } }
+@keyframes contrabando-carimba { 0% { transform: scale(1.5) rotate(10deg); } 12% { transform: scale(.8) rotate(-3deg); } 100% { transform: none; } }

@@ -1,0 +1,63 @@
+/* Por Fora: cenários dos temas (cenas.js). Só transform e opacity.
+   Cada grupo cn-* é desenhado em volta da própria origem, então o pivô é o 0,0 local ("view-box").
+   O cartaz fica parado até o tema ser escolhido; o cenário da carta anima sempre.
+   Quem pede menos movimento vê a pose parada, que é o desenho sem nenhuma animação. */
+
+.cartaz, .cenario { display: block; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.cartaz [class^="cn-"], .cenario [class^="cn-"] { transform-box: view-box; transform-origin: 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [aria-pressed="true"] .cartaz [class^="cn-"], .cenario [class^="cn-"] {
+    animation-duration: 3.6s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  [aria-pressed="true"] .cartaz .cn-raios { animation-name: cn-gira; animation-duration: 60s; animation-timing-function: linear; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-gira { animation-name: cn-gira; animation-duration: 14s; animation-timing-function: linear; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-flutua { animation-name: cn-flutua; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-balanca { animation-name: cn-balanca; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-quica { animation-name: cn-quica; animation-duration: 2.4s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-chacoalha { animation-name: cn-chacoalha; animation-duration: 2.8s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-capacete { animation-name: cn-capacete; animation-duration: 3.2s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-risca { animation-name: cn-risca; animation-duration: 3s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-espia { animation-name: cn-espia; animation-duration: 5s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-olha { animation-name: cn-olha; animation-duration: 5s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) :is(.cn-pano, .cn-pendura, .cn-bonde, .cn-fita) { animation-name: cn-pendulo; animation-duration: 2.6s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-folha { animation-name: cn-folha; animation-duration: 4.2s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-rede { animation-name: cn-rede; animation-duration: 2.4s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) :is(.cn-capa, .cn-aceno) { animation-name: cn-pano; animation-duration: 2s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-pulsa { animation-name: cn-pulsa; animation-duration: 2s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-fogo { animation-name: cn-fogo; animation-duration: 1.3s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-luz { animation-name: cn-luz; animation-duration: 2.8s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-pisca { animation-name: cn-pisca; animation-duration: 1.8s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-brilha { animation-name: cn-brilha; animation-duration: 2.6s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-pinga { animation-name: cn-pinga; animation-duration: 3.4s; animation-timing-function: ease-in; }
+
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-d1 { animation-delay: -.5s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-d2 { animation-delay: -1.2s; }
+  :is([aria-pressed="true"] .cartaz, .cenario) .cn-d3 { animation-delay: -1.9s; }
+}
+
+@keyframes cn-gira { to { transform: rotate(360deg); } }
+@keyframes cn-flutua { 50% { transform: translateY(-4px) rotate(1.5deg); } }
+@keyframes cn-balanca { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes cn-quica { 0%, 100% { transform: none; animation-timing-function: ease-out; } 45% { transform: translateY(-6px) rotate(7deg); animation-timing-function: ease-in; } }
+@keyframes cn-chacoalha { 0%, 40%, 100% { transform: none; } 50%, 70% { transform: rotate(-5deg); } 60%, 80% { transform: rotate(5deg); } }
+@keyframes cn-capacete { 0%, 55%, 100% { transform: none; } 70% { transform: translateY(-5px) rotate(-4deg); } 85% { transform: translateY(1px); } }
+@keyframes cn-risca { 0%, 100% { transform: none; } 25%, 75% { transform: translateX(3px) rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes cn-espia { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
+@keyframes cn-olha { 0%, 30%, 100% { transform: none; } 40%, 60% { transform: translateX(-3.5px); } 70%, 88% { transform: translateX(3px); } }
+@keyframes cn-pendulo { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes cn-folha { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes cn-rede { 0%, 100% { transform: none; } 50% { transform: scale(1.02, 1.03) skewX(1deg); } }
+@keyframes cn-pano { 0%, 100% { transform: none; } 50% { transform: skewY(4deg) scaleX(.95); } }
+@keyframes cn-pulsa { 50% { transform: scale(1.07); } }
+@keyframes cn-fogo { 0%, 100% { transform: none; } 35% { transform: scale(.94, 1.08) skewX(3deg); } 70% { transform: scale(1.04, .95) skewX(-3deg); } }
+@keyframes cn-luz { 50% { opacity: .45; } }
+@keyframes cn-pisca { 50% { opacity: .25; } }
+@keyframes cn-brilha { 0%, 100% { transform: none; opacity: 1; } 50% { transform: scale(.45) rotate(45deg); opacity: .5; } }
+@keyframes cn-pinga { 0%, 55% { transform: none; opacity: 1; } 75% { transform: translateY(8px); opacity: 0; } 76% { transform: scale(0); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* celular deitado: a cena inteira, pequena, em vez de cortada pela metade (70 px de altura x 12/5) */
+@media (max-height: 480px) { .cenario { max-width: 168px; margin-inline: auto; } }

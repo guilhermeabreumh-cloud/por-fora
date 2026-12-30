@@ -1,0 +1,105 @@
+/* Por Fora: animações das ilustrações (js/art.js).
+   Só transform e opacity. Os grupos .mz-*, .lg-* e .av-* já vêm com o pivô na origem local
+   (translate para fora, translate de volta para dentro), então giram no ponto certo sem
+   transform-origin; dar outro transform-box a eles desloca o desenho.
+   Todo quadro 0% é a pose parada: sem animação o desenho continua completo. */
+
+/* o balanço passa um pouco da caixa do desenho */
+.mascote, .logo { overflow: visible; }
+
+/* ---------- Zé Migué ---------- */
+.mz-respira  { animation: mz-respira 3.7s ease-in-out infinite; }
+.mz-cabeca   { animation: mz-cabeca 5.3s ease-in-out infinite; }
+.mz-topete   { animation: mz-topete 4.1s ease-in-out infinite; }
+.mz-cauda    { animation: mz-cauda 3.1s ease-in-out infinite; }
+.mz-medalha  { animation: mz-medalha 2.9s ease-in-out infinite; }
+.mz-asa-e    { animation: mz-asa 4.7s ease-in-out infinite; }
+.mz-asa-d    { animation: mz-asa 4.3s ease-in-out -1.6s infinite reverse; }
+.mz-olhos    { animation: piscar 5.9s linear infinite; }
+
+@keyframes mz-respira { 0%, 100% { transform: scale(1); } 50% { transform: scale(.988, 1.022); } }
+@keyframes mz-cabeca  { 0%, 100% { transform: rotate(0); } 30% { transform: translateY(1.5px) rotate(-1.6deg); } 70% { transform: rotate(1.4deg); } }
+@keyframes mz-topete  { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 60% { transform: rotate(4deg); } 80% { transform: rotate(-1.5deg); } }
+@keyframes mz-cauda   { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
+@keyframes mz-medalha { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(7deg); } 75% { transform: rotate(-7deg); } }
+@keyframes mz-asa     { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(3deg); } }
+@keyframes piscar     { 0%, 91%, 97%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.14); } }
+
+/* normal: de tempos em tempos os óculos escorregam, ele espia, pisca e disfarça */
+.mascote-normal .mz-oculos { animation: mz-espiar 9.4s ease-in-out infinite; }
+.mascote-normal .mz-olhos  { animation: mz-pisca-espiando 9.4s linear infinite; }
+@keyframes mz-espiar {
+  0%, 48%, 76%, 100% { transform: translateY(0) rotate(0); }
+  53% { transform: translateY(33px) rotate(2deg); }
+  70% { transform: translateY(31px) rotate(1deg); }
+}
+@keyframes mz-pisca-espiando { 0%, 60%, 64%, 100% { transform: scaleY(1); } 62% { transform: scaleY(.14); } }
+
+/* suspeito: pede segredo e levanta a sobrancelha */
+.mz-psiu        { animation: mz-psiu 3.3s ease-in-out infinite; }
+.mz-sobrancelha { animation: mz-sobrancelha 4.9s ease-in-out infinite; }
+.mascote-suspeito .mz-oculos { animation: mz-ajeita 6.7s ease-in-out infinite; }
+@keyframes mz-psiu        { 0%, 40%, 100% { transform: rotate(0); } 10%, 28% { transform: rotate(-4deg); } 19% { transform: rotate(1.5deg); } }
+@keyframes mz-sobrancelha { 0%, 55%, 80%, 100% { transform: translateY(0); } 60%, 75% { transform: translateY(-6px); } }
+@keyframes mz-ajeita      { 0%, 60%, 100% { transform: translateY(0); } 72%, 90% { transform: translateY(5px) rotate(1deg); } }
+
+/* vitória: gargalhada de bico aberto, asas para o alto, confete boiando */
+.mascote-vitoria .mz-bico  { animation: mz-gargalhada 1.3s ease-in-out infinite; }
+.mascote-vitoria .mz-asa-e { animation: mz-aceno 1.5s ease-in-out infinite; }
+.mascote-vitoria .mz-asa-d { animation: mz-aceno 1.7s ease-in-out -.4s infinite reverse; }
+.mascote-vitoria .mz-respira { animation-duration: 1.9s; }
+.mz-confete { transform-box: fill-box; transform-origin: center; animation: mz-boiar 2.7s ease-in-out infinite; }
+.mz-c2 { animation-duration: 3.3s; animation-direction: reverse; }
+.mz-c3 { animation-duration: 2.3s; }
+@keyframes mz-gargalhada { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(8deg); } }
+@keyframes mz-aceno      { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(7deg); } }
+@keyframes mz-boiar      { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(6px) rotate(22deg); } }
+
+/* pego: arrepio curto, suor pingando, óculos no ar */
+.mascote-pego .mz-respira { animation: mz-tremer 3.4s linear infinite; }
+.mascote-pego .mz-bico    { animation: mz-gagueja 3.4s ease-in-out infinite; }
+.mascote-pego .mz-oculos  { animation: mz-voar 2.6s ease-in-out infinite; }
+.mz-suor { animation: mz-suor 2.6s ease-in infinite; }
+.mz-s2   { animation-duration: 3.1s; animation-delay: -1.3s; }
+@keyframes mz-tremer {
+  0%, 26%, 100% { transform: translateX(0); }
+  3%, 11%, 19% { transform: translateX(-1.6px) rotate(-.4deg); }
+  7%, 15%, 23% { transform: translateX(1.6px) rotate(.4deg); }
+}
+@keyframes mz-gagueja { 0%, 30%, 100% { transform: rotate(0); } 8%, 20% { transform: rotate(6deg); } 14% { transform: rotate(1deg); } }
+@keyframes mz-voar    { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(5px) rotate(-4deg); } }
+@keyframes mz-suor    { 0%, 100% { opacity: 1; transform: translateY(0); } 70% { opacity: 1; transform: translateY(9px); } 84% { opacity: 0; transform: translateY(16px); } 85% { opacity: 0; transform: translateY(-4px); } }
+
+/* ---------- Logo ---------- */
+.lg-o      { animation: lg-o 6.1s ease-in-out infinite; }
+.lg-oculos { animation: lg-espiar 7.7s ease-in-out infinite; }
+.lg-olhos  { animation: lg-pisca 7.7s linear infinite; }
+.lg-brilho { animation: lg-brilho 8.3s ease-in-out 1.2s infinite; }
+@keyframes lg-o      { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-4deg); } 65% { transform: rotate(3deg); } }
+@keyframes lg-espiar { 0%, 34%, 64%, 100% { transform: translateY(0) rotate(0); } 39%, 58% { transform: translateY(17px) rotate(-3deg); } }
+@keyframes lg-pisca  { 0%, 47%, 51%, 100% { transform: scaleY(1); } 49% { transform: scaleY(.14); } }
+@keyframes lg-brilho { 0% { opacity: 1; transform: translateX(0); } 22%, 99% { opacity: 1; transform: translateX(500px); } 100% { opacity: 0; transform: translateX(500px); } }
+
+/* ---------- Avatares: só piscam quando estão sozinhos na tela ---------- */
+.passar-avatar .av-olhos, .comeca .av-olhos { animation: piscar 4.3s linear infinite; }
+
+/* ---------- Modos: um pulinho ao escolher ---------- */
+.am-pula { transform-box: fill-box; transform-origin: 50% 100%; }
+.modo input:checked + .modo-corpo .am-pula { animation: am-pula .55s ease-out; }
+@keyframes am-pula { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.07, .9); } 60% { transform: scale(.96, 1.06); } }
+
+/* ---------- Zé Migué no início: olha para o cartão vivo e bate palma quando cutucado ---------- */
+.inicio-mascote :is(.mz-cabeca, .mz-olhos) { transition: rotate .45s cubic-bezier(.3, 1.2, .5, 1), translate .45s cubic-bezier(.3, 1.2, .5, 1); }
+.inicio-mascote[data-olha="0"] .mz-cabeca { rotate: -5deg; }
+.inicio-mascote[data-olha="1"] .mz-cabeca { rotate: 2deg; }
+.inicio-mascote[data-olha="2"] .mz-cabeca { rotate: 6deg; }
+.inicio-mascote.palma .mz-asa-e { animation: mz-palma-e .12s ease-in-out 6 alternate; }
+.inicio-mascote.palma .mz-asa-d { animation: mz-palma-d .12s ease-in-out 6 alternate; }
+.inicio-mascote.palma .mz-respira { animation: mz-pulo .36s ease-in-out 2; }
+@keyframes mz-palma-e { from { transform: rotate(0); } to { transform: rotate(-42deg); } }
+@keyframes mz-palma-d { from { transform: rotate(0); } to { transform: rotate(-38deg); } }
+@keyframes mz-pulo { 0%, 100% { transform: none; } 45% { transform: translateY(-9px) scale(.98, 1.03); } 80% { transform: scale(1.03, .97); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mascote *, .logo *, .avatar *, .arte-modo * { animation: none !important; }
+}
