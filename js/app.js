@@ -488,12 +488,13 @@
   function novaPartida() {
     try {
       const map = themes();
-      const round = engine.createRound({ names: state.names, settings: state.settings, themes: map, used: state.used });
+      const round = engine.createRound({ names: state.names, settings: state.settings, themes: map, used: state.used, dicas: state.dicas });
       match = { round, stage: 'passar', turn: 0, votes: [], accused: [], tied: [], slots: 0, timer: null, resume: false, shown: false, verdict: null, stolen: false, gains: [], review: null, surpresa: null, aberto: false, rodada: null, fora: [], inicio: round.startIndex, votadas: [] };
       const partida = engine.openSession(state.partida, round.names, state.settings.rounds, Date.now());
       if (round.mode !== 'livre' && round.settings.surprise && engine.isSurpriseRound(partida)) [match.surpresa, partida.surpresas] = engine.drawSurprise(partida.surpresas);
       const used = round.theme ? engine.markUsed(state.used, round.theme.id, round.word, map[round.theme.id].words.length) : state.used;
-      save({ used, match, partida });
+      const dicas = round.hint ? Object.assign({}, state.dicas, { [round.word]: round.hint }) : state.dicas;
+      save({ used, dicas, match, partida });
       manterTelaLigada();
       desenhar();
     } catch (e) {

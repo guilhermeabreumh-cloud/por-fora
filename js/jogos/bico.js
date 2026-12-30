@@ -99,8 +99,8 @@
     const comOriginal = p.embaralhar(donos.map((_, i) => i)).slice(0, nivel === 1 ? n : nivel === 2 ? Math.ceil(n / 2) : 0);
     const originais = donos.map(() => '');
     comOriginal.forEach((i) => {
-      const h = String(palavras[r.alvo[i]].h || '').trim();
-      if (h && !r.quadro.some((w) => parentes(h, w)) && !originais.some((o) => norma(o) === norma(h))) originais[i] = h;
+      const serve = (h) => h && !r.quadro.some((w) => parentes(h, w)) && !originais.some((o) => norma(o) === norma(h));
+      originais[i] = p.embaralhar([].concat(palavras[r.alvo[i]].h || '').map((h) => h.trim())).find(serve) || '';
     });
     donos.forEach((_, i) => {
       const h = originais[i];

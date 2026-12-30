@@ -8,7 +8,7 @@
 
   const CORES = {
     futebol: '#3fcc66', filmes: '#ffc02e', comida: '#ff6650', games: '#a877ff', animais: '#b9e03c',
-    desenhos: '#6a9dff', esportes: '#ff9233', musica: '#ff5c93', lugares: '#45c6ff', profissoes: '#7fe0bd',
+    desenhos: '#6a9dff', esportes: '#ff9233', musica: '#ff5c93', lugares: '#45c6ff', paises: '#c4ecff', profissoes: '#7fe0bd',
     casa: '#ffab91', brasil: '#17c7b4', festa18: '#ee6be8', custom: '#c9b3ff'
   };
 
@@ -485,6 +485,20 @@
   const nuvem = (x, y, s) => em(x, y, 0, s, peca('M-26 8C-36 8-36-6-25-6C-24-18-8-20-3-11C4-18 17-14 17-5C28-6 30 8 20 8Z', '#fff', 3.6) + traco('M-20-4Q-18-11-12-11', '#c9d8ff', 2.6));
   const confete = (ps) => ps.map((p, i) => em(p[0], p[1], p[2], 1, anima('flutua', peca('M-4-2.5H4V2.5H-4Z', TONS[i % 6], 2.2), 1 + i % 3))).join('');
 
+  // Bandeira com mastro, em volta do pé do mastro. dentro: desenho em 0,0 a 56,38, cortado na onda do pano.
+  const ONDA = 'M0 0Q14-8 28 0T56 0V38Q42 46 28 38T0 38Z';
+  function bandeira(c, alto, base, dentro) {
+    const k = c.id();
+    c.defs += '<clipPath id="' + k + '"><path d="' + ONDA + '"/></clipPath>';
+    return tubo('M0 0V-' + alto, '#c98544', 5, '#ffd98a') + em(2, 4 - alto, 0, 1, cheio(ONDA, base) + '<g clip-path="url(#' + k + ')">' + dentro + cheio('M28-8Q42 8 56 0V46H28Z', T, 0.12) + '</g>' + traco('M6 5Q14 1 22 4', '#fff', 3, 0.75) + traco(ONDA, T, 4)) + em(0, -alto, 0, 1, esfera(c, 5, ['#fff3a8', '#ffc02e', '#e0861c'], ''));
+  }
+  const PAIS = {
+    brasil: (c) => bandeira(c, 92, '#1fae55', cheio('M28 3L52 19L28 35L4 19Z', '#ffd63b') + '<circle cx="28" cy="19" r="9" fill="#2f57d8"/>' + traco('M20 17Q29 14 36 22', '#fff', 2.4)),
+    japao: (c) => bandeira(c, 92, '#fffdf6', '<circle cx="28" cy="19" r="11" fill="#e8304a"/>'),
+    italia: (c) => bandeira(c, 92, '#fffdf6', cheio('M-2-10H18.7V50H-2Z', '#22a55c') + cheio('M37.3-10H60V50H37.3Z', '#e8404a'))
+  };
+  const passaporte = (c) => peca(caixa(-23, -62, 46, 62, 6), c.lin(['#ff7a86', '#d8304e'])) + traco('M-16-56V-6', '#8a1230', 3, 0.5) + '<circle cx="3" cy="-37" r="11.5" stroke="#ffe07a" stroke-width="3"/>' + traco('M-8-37H14M3-48C-3-42-3-32 3-26M3-48C9-42 9-32 3-26', '#ffe07a', 2.2) + traco('M-6-15H12', '#ffe07a', 3.4);
+
   /* ---------- cartazes ---------- */
 
   const CARTAZ = {
@@ -530,6 +544,10 @@
       return fundo(c, 'vento', '#45c6ff', '#9fe8ff', '#1c86e8', 76, 62) + chao(c, 121, '#62d0ff', '#3dbffb') + chaoSombra(74, 119, 40, 5, '#1257b0') + em(74, 66, 0, 1, globo(c, 49)) +
         traco('M26 106C52 124 112 110 132 56', T, 6, 0.9) + '<path d="M26 106C52 124 112 110 132 56" stroke="#fff" stroke-width="3.2" stroke-linecap="butt" stroke-dasharray="8 6"/>' + em(128, 36, -34, 0.95, anima('flutua', O.aviao(c))) + nuvem(20, 28, 0.75) + nuvem(136, 113, 0.85) + nuvem(22, 114, 0.8);
     },
+    paises(c) {
+      return fundo(c, 'raios', '#c4ecff', '#ffffff', '#6fc4f4', 80, 60) + chao(c, 121, '#a6e2ff', '#86d2fb') + chaoSombra(80, 119, 58, 6, '#2a78b8') +
+        em(32, 118, -10, 1.02, anima('balanca', PAIS.japao(c))) + em(76, 118, 4, 1.05, anima('balanca', PAIS.brasil(c))) + em(114, 121, 9, 0.95, anima('flutua', passaporte(c))) + faisca(20, 96, 0.9, '#ffd63b', 1) + faisca(146, 26, 0.8, '#ff8db3', 2);
+    },
     profissoes(c) {
       return fundo(c, 'raios', '#7fe0bd', '#c3fae0', '#2fae92', 80, 58) + chao(c, 119, '#95e8c9', '#74dab5') + chaoSombra(84, 118, 58, 7, '#157a6c') + em(62, 113, -7, 1.2, O.maleta(c)) + em(38, 66, -4, 1, anima('pendura', O.esteto(c))) + em(108, 119, 7, 1.16, anima('capacete', O.capacete(c))) + faisca(142, 24, 1) + faisca(92, 16, 0.8, '#fff', 2);
     },
@@ -565,6 +583,7 @@
     esportes: (c) => chaoSombra(180, B, 140, 6) + em(270, B - 88, -10, 0.98, O.raquete(c)) + em(180, B, 0, 1.1, O.podio(c)) + em(180, B - 45, 0, 0.88, anima('balanca', O.trofeu(c))) + em(80, B - 30, 0, 1, anima('quica', volei(c, 31))) + em(312, B - 12, 0, 1, esfera(c, 13, ['#f4ff8a', '#c3e63a', '#7fae1c'], traco('M-14-4Q0 2 4 14M-4-14Q0-4 14-2', '#fff', 2.4), '#3a6a0c')),
     musica: (c) => chaoSombra(180, B, 135, 6) + em(270, B - 2, 0, 1.12, O.surdo(c)) + em(176, B - 38, 8, 0.8, anima('balanca', O.violao(c))) + em(92, B - 34, -8, 1.02, anima('chacoalha', O.pandeiro(c))) + em(118, 50, -10, 1.05, anima('flutua', O.nota(c, '#ffc81c', 1), 1)) + em(246, 42, 12, 1.05, anima('flutua', O.nota(c, '#ff5c93'), 2)) + em(304, 52, -8, 0.95, anima('flutua', O.nota(c, '#33b4ff', 1), 3)),
     lugares: (c) => chaoSombra(180, B, 145, 6) + em(104, B - 2, 0, 1.1, O.morros(c)) + tubo('M226 142V130M206 142H246', '#b0703a', 5, '#ffd98a') + tubo('M250 62A44 44 0 1 1 194 126', '#ffc02e', 4) + em(224, B - 52, 0, 1, globo(c, 35)) + em(306, B, 4, 1, O.mala(c)) + em(56, 36, -14, 0.82, anima('flutua', O.aviao(c))),
+    paises: (c) => chaoSombra(180, B, 145, 6) + em(60, B, -4, 1.1, anima('balanca', PAIS.italia(c))) + em(146, B, 0, 1.2, anima('balanca', PAIS.brasil(c))) + em(244, B, 4, 1.1, anima('balanca', PAIS.japao(c))) + em(228, B, -7, 0.85, passaporte(c)) + em(318, B, 0, 0.9, O.mala(c)),
     profissoes: (c) => chaoSombra(180, B, 145, 6) + em(152, B, 0, 1.2, O.maleta(c)) + em(136, B - 36, 0, 0.95, anima('pendura', O.esteto(c))) + em(66, B, -5, 1.05, O.toque(c)) + em(240, B, 3, 1.05, anima('capacete', O.capacete(c))) + em(312, B, 0, 1, O.cone(c)),
     casa: (c) => chaoSombra(180, B, 150, 6) + em(80, B, 0, 1.12, O.abajur(c)) + em(166, B - 3, 0, 1.15, O.sofa(c)) + em(268, B, 0, 1.1, O.filtro(c)) + em(322, B, 0, 0.92, O.vaso(c)),
     brasil: (c) => chaoSombra(180, B, 140, 6) + tubo('M44 144V26M316 144V26', '#b0703a', 4.5, '#ffd98a') + varal(c, 44, 28, 316, 28, 34, 11, 1.1) + em(180, B, 0, 1, O.fogueira(c)) + em(98, B - 48, -5, 0.68, anima('flutua', O.balao(c))) + em(262, B, 8, 0.98, O.milho(c)),

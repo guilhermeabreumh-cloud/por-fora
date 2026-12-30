@@ -1,7 +1,7 @@
 // Guarda o jogo no aparelho para funcionar sem internet.
 // Ao publicar uma mudança, troque o número da versão.
-const CACHE = 'porfora-v10';
-const THEMES = ['futebol', 'games', 'esportes', 'musica', 'lugares', 'profissoes', 'filmes', 'comida', 'animais', 'desenhos', 'casa', 'brasil', 'festa18'];
+const CACHE = 'porfora-v11';
+const THEMES = ['futebol', 'games', 'esportes', 'musica', 'lugares', 'paises', 'profissoes', 'filmes', 'comida', 'animais', 'desenhos', 'casa', 'brasil', 'festa18'];
 // Outros jogos: ponha aqui o id de cada um que tiver js/jogos/ID.js e css/jogos/ID.css.
 // Um arquivo que não existe derruba a instalação inteira.
 const JOGOS = ['camelos', 'bico', 'contrabando'];

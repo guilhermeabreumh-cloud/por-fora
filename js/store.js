@@ -61,6 +61,11 @@
           .map(([id, list]) => [id, Array.from(new Set(list.filter((w) => typeof w === 'string' && w)))])
       );
     },
+    // Última dica que saiu para cada palavra. Como jogos, só existe depois do primeiro uso.
+    dicas(v) {
+      if (!isObject(v)) return undefined;
+      return Object.fromEntries(Object.entries(v).filter(([w, h]) => w && typeof h === 'string' && h));
+    },
     scores(v) {
       if (!isObject(v)) return undefined;
       return Object.fromEntries(Object.entries(v).filter(([, p]) => Number.isInteger(p) && p >= 0));

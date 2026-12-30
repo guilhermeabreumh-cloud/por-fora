@@ -126,6 +126,16 @@
       | Manaus × Belém | Fortaleza × Recife | Gramado × Campos do Jordão | Austrália × Nova Zelândia
       | Estados Unidos × Canadá | Cozinha × Banheiro | Varanda × Quintal | Creche × Buffet infantil
       | Mirante × Farol | Ponte × Viaduto | Coliseu × Muralha da China`,
+    paises: `Brasil × Argentina | Uruguai × Paraguai | Chile × Peru | Bolívia × Equador | Colômbia × Venezuela
+      | Guiana × Suriname | Panamá × Costa Rica | México × Guatemala | Cuba × Jamaica | Bahamas × Barbados
+      | Portugal × Itália | Espanha × França | Estados Unidos × Inglaterra | Canadá × Rússia | Escócia × Irlanda
+      | Alemanha × Áustria | Holanda × Bélgica | Suíça × Luxemburgo | Mônaco × Vaticano | Polônia × República Tcheca
+      | Romênia × Hungria | Grécia × Turquia | Croácia × Sérvia | Suécia × Dinamarca | Noruega × Finlândia
+      | Islândia × Nova Zelândia | Egito × Marrocos | Tunísia × Argélia | Angola × Moçambique | Cabo Verde × Malta
+      | Nigéria × Camarões | Gana × Costa do Marfim | Quênia × Tanzânia | Etiópia × Senegal
+      | África do Sul × Austrália | Japão × Coreia do Sul | China × Índia | Tailândia × Vietnã
+      | Indonésia × Filipinas | Malásia × Singapura | Nepal × Mongólia | Irã × Líbano
+      | Arábia Saudita × Jordânia | Catar × Emirados Árabes | Maldivas × Fiji`,
     musica: `Anitta × Ivete Sangalo | Raul Seixas × Cazuza | Rita Lee × Elis Regina | Zeca Pagodinho × Martinho da Vila
       | Xuxa × Eliana | Michael Jackson × Elvis Presley | Madonna × Lady Gaga | Shakira × Beyoncé
       | Beatles × Rolling Stones | Bob Marley × Gilberto Gil | Mozart × Beethoven | Violão × Guitarra
@@ -179,28 +189,28 @@
     | Tesouro | Exagero | Altura | Profundidade | Velocidade | Lentidão | Peso | Equilíbrio | Força | Delicadeza
     | Miniatura | Gigante | Redondo | Pontudo | Macio | Áspero | Grudento | Escorregadio | Elástico | Listrado
     | Colorido | Dourado | Vermelho | Azul | Verde | Preto | Transparente | Oco | Torto | Perigo | Veneno
-    | Armadilha | Fuga | Resgate | Emergência | Acidente | Cicatriz | Remédio | Alívio | Guerra | Paz | Briga
-    | Rival | Aliado | Líder | Rei | Equipe | Vitória | Fracasso | Treino | Aposta | Sorte | Azar | Truque
+    | Fuga | Resgate | Emergência | Acidente | Cicatriz | Remédio | Alívio | Guerra | Paz | Briga
+    | Rival | Aliado | Líder | Rei | Equipe | Fracasso | Aposta | Sorte | Azar | Truque
     | Desafio | Regra | Mistério | Pista | Mentira | Suspeito | Prisão | Fronteira | Culpa | Perdão | Magia
-    | Fantasma | Monstro | Pesadelo | Sonho | Lenda | Maldição | Cobrança | Máscara | Capa | Viagem | Bagagem
-    | Aventura | Mapa | Estrada | Ponte | Labirinto | Turista | Natureza | Trabalho | Diploma | Reunião | Greve
+    | Monstro | Pesadelo | Sonho | Lenda | Maldição | Cobrança | Máscara | Capa | Viagem | Bagagem
+    | Aventura | Estrada | Turista | Natureza | Trabalho | Diploma | Reunião | Greve
     | Ferramenta | Oficina | Receita | Conserto | Invenção | Eletricidade | Botão | Corda | Roda | Papel | Metal
-    | Madeira | Vidro | Plástico | Tecido | Couro | Pena | Garra | Dente | Bigode | Casca | Semente | Raiz | Ovo
-    | Caçador | Rebanho | Extinção | Migração | Camuflagem | Mordida | Coceira | Cócegas | Arrepio | Suor
-    | Lágrima | Soneca | Bocejo | Espirro | Fome | Sede | Gula | Lanche | Banquete | Fritura | Migalha | Bagunça
-    | Limpeza | Mancha | Ferrugem | Mofo | Esconderijo | Quintal | Telhado | Espaço | Palco | Aplauso | Vaia
-    | Fantasia | Dança | Piada | Careta | Drama | Romance | Terror | Herói | Final | Celebridade | Autógrafo
+    | Madeira | Vidro | Plástico | Tecido | Couro | Garra | Dente | Bigode | Casca | Semente | Raiz
+    | Caçador | Rebanho | Extinção | Migração | Camuflagem | Coceira | Cócegas | Arrepio | Suor
+    | Lágrima | Bocejo | Espirro | Fome | Sede | Gula | Lanche | Banquete | Fritura | Migalha | Bagunça
+    | Limpeza | Mancha | Ferrugem | Mofo | Esconderijo | Telhado | Espaço | Aplauso | Vaia
+    | Fantasia | Dança | Piada | Careta | Drama | Romance | Terror | Herói | Final | Celebridade
     | Bandeira | Bolso | Manual | Reciclagem | Improviso | Mania | Superstição | Curiosidade | Birra | Vaidade
     | Esperteza | Hipnose | Gargalhada | Conselho | Sermão | Elogio | Palpite | Convite | Abraço | Apelido
     | Sotaque | Encomenda | Vitrine | Propaganda | Alarme | Trânsito | Motor | Antena | Planeta | Lua | Estrela
     | Sol | Nuvem | Correnteza | Salto | Queda | Sobrevivência | Descoberta | Laboratório | Robô | Memória
     | Assinatura | Bilhete | Eco | Ritmo | Grito | Paquera | Sogra | Tradição | Colheita | Nó | Embalagem | Tampa
     | Elegância | Penteado | Disciplina | Cansaço | Energia | Crocante | Azedo | Amargo | Derretido | Multa
-    | Bastidores | Estreia | Espinho | Escama | Chifre | Asa | Rabo | Barriga | Bolha | Buraco | Poço | Âncora
+    | Bastidores | Espinho | Escama | Asa | Barriga | Bolha | Buraco | Poço | Âncora
     | Bússola | Telescópio | Ímã | Mola | Hélice | Pedal | Faísca | Cinza | Algodão | Seda | Renda | Laço | Franja
-    | Maquiagem | Coroa | Trono | Duelo | Espada | Escudo | Alvo | Explosão | Terremoto | Furacão | Trovão
-    | Arco-íris | Eclipse | Foguete | Ilusão | Feitiço | Destino | Milagre | Fortuna | Dívida | Gorjeta | Mesada
-    | Leilão | Falsificação | Plateia | Mico | Tombo | Cambalhota | Rodopio | Ronco | Chulé | Vitamina | Vacina
+    | Maquiagem | Coroa | Trono | Duelo | Alvo | Explosão | Terremoto | Furacão | Trovão
+    | Arco-íris | Eclipse | Foguete | Ilusão | Destino | Milagre | Fortuna | Dívida | Gorjeta | Mesada
+    | Leilão | Falsificação | Mico | Tombo | Cambalhota | Rodopio | Ronco | Chulé | Vitamina
     | Dieta | Sirene | Buzina | Apagão | Satélite | Maré | Naufrágio | Tripulação | Roça | Selva | Atalho | Boato
     | Boia | Pegada | Filhote | Buquê | Noiva | Chupeta | Prova | Castigo | Rabisco | Diário | Charada | Senha
     | Charme | Timidez | Raiva | Nojo | Tédio | Exército | Moldura | Tinta | Reflexo | Inflável | Portátil
@@ -226,6 +236,9 @@
       | Delegacia | Garagem | Hospital | Ponte | Piscina | Castelo | Ilha | Túnel | Zoológico | Mercado | Hotel
       | Teatro | Semáforo | Calçada | Oficina | Estátua | Barraca | Lanchonete | Montanha | Deserto | Portaria
       | Praça | Barbearia | Igreja | Estacionamento`,
+    paises: `Brasil | Argentina | Uruguai | Paraguai | Chile | Peru | Colômbia | México | Cuba | Jamaica | Canadá
+      | Portugal | Espanha | França | Itália | Alemanha | Inglaterra | Holanda | Suíça | Grécia | Rússia | Egito
+      | Japão | China | Índia | Austrália`,
     profissoes: `Pescador | Dentista | Carteiro | Bombeiro | Padeiro | Porteiro | Encanador | Detetive | Palhaço | Professor
       | Motorista | Cozinheiro | Costureira | Astronauta | Marinheiro | Jardineiro | Garçom | Veterinário | Pedreiro
       | Cabeleireiro | Eletricista | Fotógrafo | Mágico | Açougueiro | Síndico | Sapateiro | Vigia | Cientista

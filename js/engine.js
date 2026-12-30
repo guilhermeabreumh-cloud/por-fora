@@ -187,7 +187,18 @@
     return words.map((item) => text(item.w)).filter((w) => fold(w) !== fold(entry.w));
   }
 
-  function pickWord(settings, themes, used, rng) {
+  // As dicas de uma palavra: lista nos temas do app, texto único nos temas do grupo.
+  const hintsOf = (entry) => [].concat(entry.h).map(text).filter(Boolean);
+  // Sorteia uma dica, sem repetir a última que saiu para a mesma palavra. dicas = { palavra: última dica }.
+  function pickHint(entry, dicas, rng) {
+    const all = hintsOf(entry);
+    const last = isObject(dicas) && has(dicas, text(entry.w)) ? dicas[text(entry.w)] : null;
+    const fresh = all.filter((h) => h !== last);
+    const list = fresh.length ? fresh : all;
+    return list.length ? list[list.length > 1 ? randomInt(list.length, rng) : 0] : null;
+  }
+
+  function pickWord(settings, themes, used, rng, dicas) {
     const sosia = settings.mode === 'sosia';
     const pools = settings.themes
       .map((id) => {
@@ -216,7 +227,7 @@
       theme: { id: pool.id, nome: text(theme.nome) || pool.id, emoji: text(theme.emoji) },
       word: text(entry.w),
       decoy,
-      hint: text(entry.h) || null,
+      hint: pickHint(entry, dicas, rng),
     };
   }
 
@@ -229,7 +240,7 @@
 
   // Lança Error com mensagem em português se os jogadores ou os temas não servirem.
   function createRound(options) {
-    const { names, settings, themes, used, rng } = options || {};
+    const { names, settings, themes, used, dicas, rng } = options || {};
     const check = validatePlayers(names);
     if (!check.ok) throw new Error(check.error);
 
@@ -244,7 +255,7 @@
     const picked =
       mode === 'livre'
         ? { theme: null, word: null, decoy: null, hint: null }
-        : pickWord(rules, map, used, rng);
+        : pickWord(rules, map, used, rng, dicas);
     const hint = rules.hint ? picked.hint : null;
 
     let impostorCount;
@@ -549,6 +560,7 @@
     isValidTimer,
     isValidGame,
     closeGame,
+    hintsOf,
     pickWord,
     shuffle,
     randomInt,
