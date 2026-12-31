@@ -1,4 +1,4 @@
-// Conteúdo escrito à mão dos jogos Camelôs, Bico Calado e Contrabando.
+// Conteúdo escrito à mão dos jogos Camelôs, Bico Calado, Contrabando e Varal.
 (function (g) {
   const PF = (g.PF = g.PF || {});
   const lista = (texto) => texto.split('|').map((x) => x.trim()).filter(Boolean);
@@ -430,9 +430,199 @@ Se as árvores andassem, o que mudaria na cidade?
 Como você acabaria com o soluço de um gigante?
 `.trim().split('\n').map((x) => x.trim());
 
+  // Varal: "assunto | lado do 1 | lado do 100 | dica perto de 5; perto de 50; perto de 95", um grupo por bloco.
+  // Assunto até 34 letras, pontas até 16, dicas até 24 e sem números. O bloco `adulto` só entra no 18+.
+  const VARAL = {
+    medida: `
+Tamanho dos bichos | Minúsculo | Gigante | Pulga; Cachorro; Baleia-azul
+Peso das coisas de casa | Levinho | Pesadíssimo | Guardanapo; Cadeira; Geladeira
+Coisas que se movem | Devagar | Veloz | Lesma; Bicicleta; Avião a jato
+Barulho das coisas | Silencioso | Ensurdecedor | Pena caindo; Chuveiro ligado; Trio elétrico
+Temperatura das coisas | Gelado | Fervendo | Picolé; Água da piscina; Óleo de fritura
+Dureza das coisas | Molinho | Duríssimo | Gelatina; Borracha escolar; Diamante
+Preço das coisas | Baratinho | Caríssimo | Bala; Bicicleta; Castelo
+Altura das coisas | Rasteiro | Altíssimo | Meio-fio; Poste de luz; Montanha
+Tamanho das coisas redondas | Pequenina | Imensa | Ervilha; Bola de praia; Lua
+Quanto tempo as coisas duram | Num piscar | Uma eternidade | Espirro; Férias escolares; Vida de tartaruga
+Luz e brilho das coisas | Apagado | Ofuscante | Carvão; Abajur; Sol do meio-dia
+Coisas lisas e ásperas | Lisinho | Arranhento | Vidro; Toalha de banho; Lixa grossa
+Lugares e a distância daqui | Pertinho | Longíssimo | Quintal; Outra cidade; Plutão
+Invenções, da velha à nova | Antiquíssima | Novinha | Roda; Rádio; Robô aspirador
+Coisas que quebram | Inquebrável | Frágil demais | Pedra; Cadeira de plástico; Bolha de sabão
+Força do cheiro | Quase nenhum | Fortíssimo | Copo de água; Pão no forno; Gambá
+Quanto cabe dentro | Quase nada | Cabe de tudo | Dedal; Mochila; Navio cargueiro
+Lugares com água | Rasinho | Profundíssimo | Poça; Piscina; Meio do oceano
+Coisas compridas | Curtinho | Compridíssimo | Grampo; Sucuri; Estrada
+Coisas finas e grossas | Fininho | Grossão | Fio de cabelo; Banana; Tronco de jequitibá
+Tamanho dos brinquedos | Cabe no bolso | Enche a praça | Bolinha de gude; Velocípede; Roda-gigante
+Tamanho das comidas | Miudinho | Enorme | Grão de arroz; Pão francês; Bolo de casamento
+Coisas secas e molhadas | Sequinho | Encharcado | Areia do deserto; Toalha usada; Fundo do mar
+Raro ou comum | Raríssimo | Por toda parte | Eclipse; Piano; Formiga
+Lugares apertados ou espaçosos | Apertado | Imenso | Caixa de sapato; Sala de aula; Deserto
+Coisas que grudam | Não gruda | Gruda demais | Vidro seco; Suco derramado; Supercola
+Transportes e gente dentro | Vai sozinho | Cabe multidão | Patinete; Van; Navio de cruzeiro
+Tempo para ficar pronto | Rapidinho | Demoradíssimo | Suco em pó; Bolo; Catedral
+Coisas pontudas | Arredondado | Espeta muito | Bola de gude; Quina da mesa; Agulha
+Lugares e a quantidade de gente | Vazio | Lotado | Ilha deserta; Padaria; Show na praia`,
+    sensacao: `
+Dores do dia a dia | Nem senti | Ai, socorro | Picada de pernilongo; Beliscão; Pedra no rim
+Medos | Nem ligo | Pavor total | Sombra de árvore; Trovão; Tubarão por perto
+Alegrias pequenas e grandes | Sorrisinho | Pulos de alegria | Achar uma moeda; Folga inesperada; Ganhar na loteria
+Vergonhas | Nem corei | Quero sumir | Tropeçar sem ninguém ver; Esquecer um nome; Calça rasgada no palco
+Coisas que irritam | Tanto faz | Que ódio | Sinal vermelho; Internet lenta; Furarem a fila
+Coisas que dão sono | Olho arregalado | Apago na hora | Montanha-russa; Viagem de ônibus; Rede depois do almoço
+Saudades | Nem lembro | Dói no peito | Prova de matemática; Recreio; Colo de avó
+Coisas que cansam | Descanso puro | Acaba comigo | Deitar na rede; Varrer a casa; Maratona
+Coisas nojentas | Tranquilo | Eca total | Terra na mão; Cabelo no ralo; Barata na sopa
+Abraço de quem ou do quê | Que agonia | Que aconchego | Cacto; Vizinho; Avó
+Surpresas | Já esperava | Queixo no chão | Chuva no verão; Visita sem avisar; Elefante no quintal
+Frio na barriga | Nem um pouco | Barriga gelada | Escada rolante; Falar em público; Pular de paraquedas
+Coisas que dão orgulho | Nada de mais | Peito estufado | Escovar os dentes; Montar um móvel; Salvar uma vida
+Elogios | Morno | Derrete a alma | “Você é pontual”; “Que cabelo bonito”; “Você mudou minha vida”
+O que faz rir | Nem sorrio | Perco o fôlego | Fila do banco; Piada do tio; Soluço no discurso
+O que faz chorar de emoção | Olho seco | Choro de soluçar | Comercial de sabão; Formatura; Reencontro na estação`,
+    comida: `
+Comida para o café da manhã | Nada a ver | Perfeita | Feijoada; Pizza de ontem; Pão com manteiga
+Comida que faz sujeira | Limpinha | Lambança | Uva; Sanduíche; Manga no dente
+Ardido na boca | Suave | Pega fogo | Leite; Gengibre; Pimenta-malagueta
+Comida doce ou nem tanto | Nada doce | Doce demais | Alface; Maçã; Leite condensado
+Comida boa para a saúde | Bomba | Saúde pura | Balde de fritura; Pão com queijo; Salada de folhas
+Sabores de sorvete | Que horror | Quero já | Sardinha; Uva-passa; Chocolate
+Coisas para pôr na pizza | Um crime | Delícia | Pasta de dente; Abacaxi; Queijo derretido
+Receitas e o trabalho que dão | Moleza | Só para chef | Pão com manteiga; Lasanha; Bolo de vários andares
+Comida simples ou chique | Simplesinha | Chiquérrima | Pipoca; Estrogonofe; Caviar
+Barulho ao mastigar | Nem se ouve | Croc croc croc | Pudim; Maçã; Torresmo
+Comida que mata a fome | Nem fez cócega | Saí rolando | Biscoitinho; Misto-quente; Rodízio de massas
+Comida para levar na excursão | Desastre | Ideia genial | Sopa quente; Ovo cozido; Biscoito
+Combinações de comida | Argh | Par perfeito | Peixe com chocolate; Arroz com banana; Queijo com goiabada
+Comida que criança ama | Faz careta | Pede mais | Jiló; Cenoura; Batata frita
+Tempo que a comida aguenta | Estraga logo | Dura muito | Camarão; Queijo; Mel`,
+    casa: `
+Tarefas de casa | Que delícia | Que castigo | Regar as plantas; Varrer a sala; Limpar a privada
+Coisas para levar numa mudança | Fácil de levar | Um sufoco | Almofada; Televisão; Piano
+Coisas que somem em casa | Nunca some | Vive sumindo | Geladeira; Guarda-chuva; Tampa de pote
+Coisas que fazem falta em casa | Só enfeita | Não vivo sem | Bibelô; Liquidificador; Vaso sanitário
+Lugares para esconder um doce | Acham na hora | Ninguém acha | Meio da mesa; Gaveta de meias; Fundo falso da parede
+Lugar para tirar um cochilo | Impossível | Um sonho | Formigueiro; Banco de ônibus; Rede na varanda
+Barulhos da casa de madrugada | Nada de mais | Fujo correndo | Geladeira roncando; Porta rangendo; Risada no sótão
+Coisas no fundo da gaveta | Normal | Muito esquisito | Caneta; Dente de leite; Cobra viva
+O que o vizinho faz | Um anjo | Um pesadelo | Traz bolo; Canta no banho; Toca bateria à noite
+Bagunças em casa | Quase nada | Passou furacão | Meia no chão; Brinquedos na sala; Farinha até no teto
+Consertos em casa | Faço brincando | Chama alguém | Trocar a lâmpada; Pintar a parede; Refazer o telhado
+Jeitos de acordar | Maravilhoso | Terrível | Cafuné; Despertador; Balde de água fria
+Coisas de casa e quanto duram | Acaba logo | Fica de herança | Pão fresco; Tênis; Panela de ferro
+Desculpas para não lavar a louça | Fraquinha | Perfeita | “Não quero”; “Estou com sono”; “Quebrei o braço”`,
+    brasil: `
+Roupa para ir à padaria | Discreta | Vira assunto | Camiseta; Pijama; Fantasia de galinha
+O que levar para a praia | Só atrapalha | Não pode faltar | Edredom; Raquete; Protetor solar
+Assunto para puxar na fila | Normal | Constrangedor | Calor de hoje; Dor nas costas; Briga de casal
+O que parou o trânsito | Acontece muito | Inacreditável | Batidinha; Boi na pista; Disco voador
+Gambiarras | Segura bem | Perigo total | Clipe no zíper; Fita no cano; Fio desencapado
+Programas de domingo | Que chatice | Domingo perfeito | Faxina geral; Visita à tia; Praia com amigos
+Ritmos para dançar | Calminho | Agitadíssimo | Canção de ninar; Bolero; Frevo
+Esportes e jogos | Tranquilo | Radical | Dominó; Futebol; Asa-delta
+Jeitos de viajar | Um sufoco | Um luxo | Lombo de jegue; Ônibus leito; Jatinho
+Roupas para cada clima | Calor de rachar | Frio de congelar | Sunga; Calça jeans; Casaco de neve
+Notícias numa cidade pequena | Nem comentam | Só se fala nisso | Galinha fugiu; Casamento na praça; Caiu um meteoro
+Filas do dia a dia | Anda rápido | Não acaba nunca | Fila do pão; Fila do correio; Fila do show
+Lugares para levar um turista | Roubada | Inesquecível | Rodoviária; Feira livre; Cataratas
+Brincadeiras de rua | Sossegada | Corre-corre | Adivinhação; Amarelinha; Polícia e ladrão`,
+    escola: `
+Desculpas para chegar tarde | Esfarrapada | Convence todos | Chinelo sumiu; Ônibus atrasou; Enchente na rua
+Atividades da escola | Um tédio | A melhor | Copiar do quadro; Aula de artes; Passeio no parque
+Profissões e o perigo | Sossegada | Perigosíssima | Florista; Eletricista; Domador de leões
+Profissões e a conversa | Caladinha | Fala sem parar | Relojoeiro; Motorista de táxi; Leiloeiro
+Erros no trabalho | Ninguém notou | Vira lenda | Errar uma vírgula; Derramar café; Trancar o chefe
+Motivos para bilhete da escola | Bobagem | Caso sério | Esqueceu o lápis; Dormiu na aula; Inundou o banheiro
+Coisas na bolsa ou na mochila | Nunca uso | Uso todo dia | Bússola; Guarda-chuva; Chave de casa
+Frases para dizer ao chefe | Pode falar | Nem pense | “Bom dia”; “Quero férias”; “Você ronca”
+Empregos inventados | Fujo dessa | Meu sonho | Cheirador de meias; Contador de nuvens; Provador de sorvete
+Coisas para aprender | Facinho | Dificílimo | Bater palmas; Andar de bicicleta; Pilotar foguete
+Colega no trabalho em grupo | Só atrapalha | Salva a turma | Perde a cartolina; Traz o lanche; Faz a parte de todos
+Lugares para estudar | Impossível | Ideal | Show de rock; Cozinha; Biblioteca
+Como o tempo passa | Se arrasta | Voa | Fila de banco; Almoço; Recreio
+Tamanho da responsabilidade | Quase nenhuma | Enorme | Apertar a campainha; Cuidar do gato; Pilotar um avião`,
+    bicho: `
+Bichos para ter em casa | Nem pensar | Perfeito | Crocodilo; Galinha; Cachorro
+Fofura dos bichos | Credo | Que fofura | Barata; Tartaruga; Coelhinho
+Esperteza dos bichos | Tontinho | Um gênio | Minhoca; Vaca; Golfinho
+Perigo dos bichos | Inofensivo | Fuja já | Joaninha; Ganso bravo; Onça
+Bichos e o sono | Elétrico | Dorminhoco | Beija-flor; Cachorro; Bicho-preguiça
+Bicho solto na sala | Tudo em paz | Caos total | Caracol; Pato; Elefante
+Carona nas costas de um bicho | Nem saio daqui | Melhor carona | Tartaruga; Vaca; Cavalo
+Barulho dos bichos | Mudinho | Que berreiro | Peixe; Pato; Leão
+Bichos no gol | Frangueiro | Paredão | Minhoca; Cachorro; Polvo
+Elegância dos bichos | Desengonçado | Elegantíssimo | Sapo; Pombo; Cisne
+Artes de um cachorro | Perdoo na hora | Que desastre | Latir à toa; Roer o chinelo; Comer o bolo da festa`,
+    festa: `
+Presentes de aniversário | Que furada | Melhor do mundo | Pedra; Caneca; Viagem dos sonhos
+Fantasias de Carnaval | Sem esforço | Ganha o concurso | Lençol na cabeça; Pirata; Dragão que solta fumaça
+Promessas de Ano-Novo | Moleza | Nunca cumpro | Beber água; Acordar cedo; Largar os doces
+O que o convidado apronta | Comportado | Vexame | Ajuda a servir; Repete o bolo; Derruba a mesa
+Decoração de festa | Simplesinha | Exagerada | Balão solto; Arranjo de flores; Cascata de chocolate
+Passos de dança | Todo mundo faz | Só profissional | Bater o pé; Valsa; Salto mortal
+Lugares para uma festa | Péssimo | Sensacional | Cemitério; Garagem; Parque aquático
+Motivos para comemorar | Que exagero | Festa de arromba | Achar a chave; Passar de ano; Ganhar a Copa
+Surpresas para o aniversariante | Estraga o dia | Dia perfeito | Esquecer a data; Cartão feito à mão; Festa com todo mundo
+Roupa para ir a um casamento | Vexame | Arrasou | Pijama; Camisa xadrez; Vestido de gala
+Jogos em família | Paz na mesa | Acaba em briga | Quebra-cabeça; Jogo da memória; Truco valendo a louça
+O que anima uma festa | Murcha tudo | Explode a pista | Falta de luz; Bolo na mesa; Banda ao vivo`,
+    fantasia: `
+Superpoderes | Inútil | Invencível | Mudar a cor da unha; Falar com peixes; Parar o tempo
+Na mochila para a selva | Peso morto | Salva a vida | Secador de cabelo; Espelho; Água potável
+Monstros | Fofinho | Apavorante | Monstro de pelúcia; Múmia sonolenta; Dragão furioso
+Planos de vilão | Travessura | Fim do mundo | Esconder uma meia; Roubar todo o sorvete; Explodir a Lua
+Defesa contra zumbis | Já era | Estou a salvo | Travesseiro; Vassoura; Castelo com fosso
+Pedidos ao gênio da lâmpada | Desperdício | Pedido genial | Palito de dente; Bicicleta nova; Saúde para todos
+Cenas de filme | Dá sono | Nem respiro | Gente esperando ônibus; Discussão no jantar; Luta na beira do abismo
+Companhia numa viagem ao espaço | Me tira daqui | Companhia ideal | Tio que não para de rir; Primo quieto; Melhor amigo
+Coisas para tentar voar | Despenca | Voa lindamente | Tijolo; Guarda-chuva; Tapete mágico
+Disfarces de espião | Pego na hora | Ninguém percebe | Melancia na cabeça; Bigode falso; Uniforme de garçom
+Lugares malucos para morar | Deus me livre | Mudo hoje | Dentro do vulcão; Farol; Mansão na árvore
+Truques de mágica | Já sei como faz | De cair o queixo | Moeda na orelha; Coelho na cartola; Sumir com um elefante`,
+    absurdo: `
+Hora de soltar um pum | Sem problema | Que tragédia | No banheiro; Na sala de casa; No altar
+Histórias de pescador | Acredito | Mentira pura | Peixe pequeno; Peixe do meu tamanho; Peixe que cantava
+Coisas para usar de travesseiro | Que tortura | Nas nuvens | Tijolo; Mochila; Urso de pelúcia
+Coisas para usar de chapéu | Passa batido | Vira atração | Lenço; Balde; Aquário com peixe
+Nomes para um cachorro | Comum | Sem noção | Rex; Farofa; Doutor Geladeira
+Sustos do dia a dia | Nem pisquei | Quase desmaiei | Celular vibrando; Alguém atrás da porta; Freio que falha
+Invenções malucas | Não serve | Preciso já | Guarda-chuva de papel; Garfo com ventilador; Robô que lava louça
+Motivos para acordar alguém | Imperdoável | Ainda agradece | Contar uma piada; Barulho estranho; Casa pegando fogo
+O que chutar no lugar da bola | Nem tente | Dá jogo | Bigorna; Latinha; Bola de meia
+Jeitos de atravessar um rio | Loucura | Tranquilo | Montar no jacaré; Ir a nado; Passar pela ponte
+Coisas para pedir ao vizinho | Normal | Que abuso | Xícara de açúcar; Furadeira; Carro para viajar
+Jeitos de chegar a uma festa | Nem percebem | Entrada triunfal | A pé; De charrete; De helicóptero`,
+    adulto: `
+Cantadas | Vergonha alheia | Funciona | “Seu pai é padeiro?”; “Você vem sempre aqui?”; “Adorei o seu papo”
+Sintomas de ressaca | Nem parece | Nunca mais bebo | Boca seca; Dor de cabeça; Abraçar a privada
+Mensagens para o ex | Inofensiva | Apaga já | “Feliz aniversário”; “Sonhei com você”; “Estou na sua porta”
+Lugares para um beijo daqueles | Comportado | Que ousadia | Portão de casa; Escada do prédio; Provador de loja
+Força das bebidas | Fraquinha | Derruba na hora | Cerveja sem álcool; Vinho tinto; Cachaça artesanal
+Papo de encontro às cegas | Pode falar | Fuga na certa | Viagens; Signo; Saudade do ex
+Roupas para esquentar o clima | Esfria tudo | Pega fogo | Meia furada; Camisa social; Lingerie de renda
+Micos na balada | Passa batido | Mudo de cidade | Derrubar o copo; Chorar no banheiro; Beijar a pessoa errada
+Mentirinhas no namoro | Inocente | Dá término | “Adorei o presente”; “Já estou chegando”; “Não sou casado”
+Apelidos de casal | Normal | Que vergonha | Amor; Docinho; Ursinho pimposo
+Fotos para mandar no flerte | Comportada | Apimentada | Prato do almoço; Selfie no espelho; Só de toalha
+O que a sogra flagrou | Dá para explicar | Sem explicação | Beijo no rosto; Chupão no pescoço; Só de cueca na sala
+Destinos no fim da balada | Muito juízo | Perdição | Casa e cama; Lanche na esquina; Festa de desconhecidos
+Sinais de interesse na paquera | Nem aí | Paixão total | Visualizou e sumiu; Curtiu uma foto; Pediu em casamento
+Trilha sonora para namorar | Corta o clima | Clima total | Marcha militar; Música de elevador; Bolero coladinho
+Presentes picantes | Inocente | Que safadeza | Caixa de bombom; Óleo de massagem; Algemas de pelúcia
+Motivos para terminar | Frescura | Some daí | Ronca baixinho; Não lava a louça; Beijou a melhor amiga
+Danças na balada | Comportada | Sensual demais | Passinho de lado; Forró agarradinho; Rebolar até o chão`,
+  };
+  const varal = Object.entries(VARAL).flatMap(([g, texto]) => texto.trim().split('\n').map((linha) => {
+    const [w, de, ate, ex] = linha.split('|').map((x) => x.trim());
+    const tema = { w, de, ate, ex: ex.split(';').map((x) => x.trim()), g };
+    return g === 'adulto' ? { ...tema, a: true } : tema;
+  }));
+
   PF.conteudo = {
     camelos: { pares },
     bico: { dicas: DICAS },
     contrabando: { palavras, perguntas: PERGUNTAS },
+    varal,
   };
 })(globalThis);

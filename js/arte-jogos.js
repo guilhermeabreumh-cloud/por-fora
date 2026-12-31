@@ -1,11 +1,11 @@
-/* Por Fora: arte dos jogos novos (Camelôs, Bico Calado, Contrabando) em SVG inline.
+/* Por Fora: arte dos jogos novos (Camelôs, Bico Calado, Contrabando, Varal) em SVG inline.
    Script clássico, sem DOM: só devolve strings. Mesmo vinil dos temas (cenas.js): luz do alto à esquerda.
    PF.arteJogos.cartaz(id) enche o cartão do jogo; cena(id) é o cenário das telas; peca(nome) são peças soltas.
    As animações moram em arte-jogos.css: cada classe aj-* gira em volta do 0,0 local do próprio grupo. */
 (function (g) {
   const PF = (g.PF = g.PF || {});
   const T = '#1b1030';
-  const CORES = { camelos: '#ff8142', bico: '#2accdf', contrabando: '#b288ff' };
+  const CORES = { camelos: '#ff8142', bico: '#2accdf', contrabando: '#b288ff', varal: '#7ddf52' };
 
   /* ---------- ferramentas (as mesmas de cenas.js) ---------- */
 
@@ -117,8 +117,8 @@
     return lente('M72 72Q98 68 124 72C125 100 114 112 98 112C82 112 71 100 72 72Z', 74) + lente('M140 71Q162 67 185 71C186 98 176 109 162 109C148 109 139 98 140 71Z', 142) + traco('M76 69Q98 65 118 69M144 68Q162 65 180 68', '#ffc2d8', 3);
   }
 
-  // cabeça de bico zipado: olhos arregalados, óculos na testa
-  function zeCabeca(c) {
+  // cabeça de bico zipado: olhos arregalados, óculos na testa; solto = sem o zíper
+  function zeCabeca(c, solto) {
     const listras = (a, b, t, p) => cheio('M120 20H320V190H120Z', a) + cheio('M204 30H232C220 68 220 104 226 156H198C192 104 194 68 204 30Z', b) + cheio('M241 30H260C249 70 249 104 255 156H235C230 104 230 70 241 30Z', t) + cheio('M269 20C258 76 269 112 257 186H330V20Z', p);
     const V = (a) => c.lin(a, 0, 1);
     return pivo(102, 46, 'topete', solido(c, Z.topete, asa(c), { z: 2 })) +
@@ -129,10 +129,10 @@
       solido(c, Z.cima, '#ffae28', { z: 2, e: 6.5, s: '#7a0f3c', so: 0.36, m: listras(V(['#ffe04a', '#ffae28', '#ff7a22']), V(['#ff86b0', '#ff3f80']), V(['#3fe0cc', '#12b0a6']), V(['#6a4fd0', '#1a0d38'])) }) +
       cheio('M160 82C172 60 206 54 240 63C262 69 276 81 283 96C268 84 252 78 234 76C206 72 180 74 166 90C160 95 157 89 160 82Z', '#fff', 0.88) +
       // zíper: fita, dentes e cursor
-      traco(Z.fecho, T, 37) + traco(Z.fecho, '#1f49c8', 29) + traco(Z.fecho, '#4f8cff', 24) + tracejo(Z.fecho, T, 17, '7 4.5').replace('/>', ' stroke-linecap="butt"/>') + tracejo(Z.fecho, '#f4f1ff', 12.5, '5 6.5').replace('/>', ' stroke-linecap="butt" stroke-dashoffset="-1"/>') + traco(Z.fecho, T, 2.4) +
+      (solto ? '' : traco(Z.fecho, T, 37) + traco(Z.fecho, '#1f49c8', 29) + traco(Z.fecho, '#4f8cff', 24) + tracejo(Z.fecho, T, 17, '7 4.5').replace('/>', ' stroke-linecap="butt"/>') + tracejo(Z.fecho, '#f4f1ff', 12.5, '5 6.5').replace('/>', ' stroke-linecap="butt" stroke-dashoffset="-1"/>') + traco(Z.fecho, T, 2.4)) +
       pivo(128, 86, 'pisca-olho', olho(98, 88, 27, 5, 3, 7) + olho(158, 84, 24, 3, 3, 7)) +
       traco('M66 58L92 47M152 42L180 51', T, 9) + cheio(elip(66, 126, 13, 8), '#ff5c93', 0.75) +
-      em(258, 143, 14, 1, solido(c, caixa(-17, -17, 34, 32, 9), c.lin(['#fff6a8', '#ffc02e', '#d96f00']), { z: 1.9, e: 3 }) + em(0, 4, -8, 1, anima('pendura', solido(c, 'M-7-3H7L13 34Q13 46 0 46Q-13 46-13 34Z' , c.lin(['#fff6a8', '#ffc02e', '#d96f00']), { z: 1.9, e: 3 }) + peca(elip(0, 32, 5, 6), '#8a3a06', 4)))) +
+      (solto ? '' : em(258, 143, 14, 1, solido(c, caixa(-17, -17, 34, 32, 9), c.lin(['#fff6a8', '#ffc02e', '#d96f00']), { z: 1.9, e: 3 }) + em(0, 4, -8, 1, anima('pendura', solido(c, 'M-7-3H7L13 34Q13 46 0 46Q-13 46-13 34Z' , c.lin(['#fff6a8', '#ffc02e', '#d96f00']), { z: 1.9, e: 3 }) + peca(elip(0, 32, 5, 6), '#8a3a06', 4))))) +
       pivo(120, 30, 'oculos', em(-8, -44, 0, 1, '<g transform="rotate(-12 120 90) scale(.96)">' + oculos(c) + '</g>'));
   }
   const suor = (c, x, y, s, i) => em(x, y, 14, s, anima('suor', solido(c, 'M0-13C8-3 10 1 8 6C5 12-5 12-8 6C-10 1-8-3 0-13Z', c.lin(['#e8fbff', '#5cc8ff', '#2f8fe8']), { e: 3 }), i));
@@ -227,7 +227,30 @@
       let d = '';
       for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, q = i % 2 ? r * 0.86 : r; d += (i ? 'L' : 'M') + n(Math.cos(a) * q) + ' ' + n(Math.sin(a) * q); }
       return solido(c, d + 'Z', c.lin(['#d9ff7a', '#4fcf4a', '#128a4c']), { x: [3, 4, '#0a5a3c'], e: 5, s: '#064a3c' }) + traco(bolinha(0, 0, r * 0.66), '#fff', 2.2, 0.7) + traco('M' + n(-r * 0.36) + ' ' + n(r * 0.04) + 'L' + n(-r * 0.08) + ' ' + n(r * 0.32) + 'L' + n(r * 0.4) + ' ' + n(-r * 0.3), T, r * 0.42) + traco('M' + n(-r * 0.36) + ' ' + n(r * 0.04) + 'L' + n(-r * 0.08) + ' ' + n(r * 0.32) + 'L' + n(r * 0.4) + ' ' + n(-r * 0.3), '#fff', r * 0.22);
-    }
+    },
+    // pregador preso na corda: a boca morde em 0,0 e as pernas abrem para cima
+    pregador(c, cores) {
+      const v = cores || ['#ffeaa0', '#ffb93c', '#d9701a'], perna = 'M.5 11V-9L7-32Q8.5-37 13-35.5L15-35Q19-33.5 17.5-29L10.5-8V1Q8 4 10.5 7V9Q10 13 6 13H3Q.5 13 .5 11Z';
+      return c.reusa('preg' + v[1], () => { const l = solido(c, perna, c.lin(v), { s: '#8a3a06', e: 2.6, w: 3.6 }); return '<g transform="scale(-1 1)">' + l + '</g>' + l + peca(bolinha(0, -10, 6), c.lin(['#fff', '#b9aee6']), 3.4) + cheio(bolinha(0, -10, 1.9), T); });
+    },
+    /* roupas do varal: origem no meio da borda de cima, que fica na corda */
+    meia(c) { // de bebê, olhando com medo para as grandes
+      return solido(c, 'M10-2H-10V17Q-11 21-16 22.5Q-22 25-20 31Q-18 36-10 36H0Q10 36 10 26Z', c.lin(['#ffa6cd', '#ff4f8b', '#c4186a']), { e: 3.5, s: '#6a0640', w: 3.4, m: cheio('M-14-6H14V4.5H-14Z', '#fff') + cheio('M-14 18L-6 40H-28V18Z', '#ffd63b') }) +
+        olho(-4.2, 13, 5.4, 1.8, -0.8, 2.5) + olho(6.4, 13, 5.4, 1.8, -0.8, 2.5) + peca(elip(2, 25, 3, 3.6), '#7d0f3c', 2.4);
+    },
+    camiseta(c) { // no meio da fila, sorrindo
+      return solido(c, 'M-15-2Q0 7 15-2L32 8L24 23L17 19V54Q0 58-17 54V19L-24 23L-32 8Z', c.lin(['#fff27a', '#ffc21f', '#f08a12']), { e: 5, s: '#8a3206', m: cheio('M-20 41H20V48H-20Z', '#ff6a3d') + traco('M-15-2Q0 7 15-2', '#ff6a3d', 7) + cheio('M-36 14L-22 26L-18 22L-32 8ZM36 14L22 26L18 22L32 8Z', '#ff6a3d') }) +
+        olho(-7, 18, 6.8, 2.2, 0, 2.8) + olho(7.4, 18, 6.8, 2.2, 0, 2.8) + peca('M-8.5 28.5Q0 30.5 8.5 28.5Q7.5 37.5 0 37.5Q-7.5 37.5-8.5 28.5Z', '#7d0f3c', 2.8) + cheio(elip(-13, 28, 2.6, 1.8) + elip(13, 28, 2.6, 1.8), '#ff5c93', 0.8);
+    },
+    samba(c) { // cueca samba-canção gigante, às gargalhadas
+      const coracao = (x, y, z, g) => '<path d="M0 4C-8-2-5-8 0-4C5-8 8-2 0 4Z" fill="#ff4f8b" transform="translate(' + x + ' ' + y + ') rotate(' + g + ') scale(' + z + ')"/>';
+      return solido(c, 'M-26 2Q0 6 26 2Q28 42 33 80Q18 87 4 83L0 62L-4 83Q-18 87-33 80Q-28 42-26 2Z', c.lin(['#fff', '#e4f3ff', '#8fc4ff']), { e: 6, s: '#1c4fc8', w: 4, m: coracao(-20, 55, 1.2, -14) + coracao(20, 57, 1.2, 14) + coracao(-15, 71, 1.35, 10) + coracao(17, 72, 1.35, -12) + coracao(0, 56, 0.9, 0) + traco('M-34 79Q-18 86-3 82M34 79Q18 86 3 82', '#2f8bff', 7) }) +
+        solido(c, 'M-27-4Q0 1 27-4L28 8Q0 13-28 8Z', c.lin(['#6ab8ff', '#2f7bff', '#1c3cae']), { e: 3, w: 4 }) +
+        olho(-10.5, 22, 9.2, -3, 1.4) + olho(10.5, 22, 9.2, -3, 1.4) + peca('M-15 34.5Q0 38 15 34.5Q14 49 0 49Q-14 49-15 34.5Z', '#7d0f3c', 3.2) + cheio('M-8 45Q0 38.5 8 45Q0 49-8 45Z', '#ff5478') + traco('M-10.5 37.6Q0 39.6 10.5 37.6', '#fff', 2.8);
+    },
+    // roupa que balança presa na corda; pregadores em [x, y, giro, escala]
+    pendurada: (c, x, y, giro, s, roupa, pregs, atraso) => em(x, y, giro, s, anima('balanca', roupa, atraso)) + pregs.map((p) => em(p[0], p[1], p[2], p[3], O.pregador(c))).join(''),
+    capim: (x, y, s, cor) => em(x, y, 0, s, cheio('M-13 2Q-15-6-20-10Q-10-10-7-4Q-7-14-3-20Q3-13 3-4Q7-11 15-13Q10-6 11 2Z', cor) + traco('M-13 2Q-15-6-20-10Q-10-10-7-4Q-7-14-3-20Q3-13 3-4Q7-11 15-13Q10-6 11 2', T, 3.2))
   };
   const mao = (c, x, y, a, b) => em(x, y, 0, 1, solido(c, 'M-8 7C-14 2-12-7-5-8C0-12 9-9 9-3C13 2 9 10 2 10C-2 11-6 10-8 7Z', c.lin([a, b]), { e: 3, w: 3.2 }) + traco('M1-3L7-1M1 2L7 3', T, 2.2));
   const braco = (d) => tubo(d, '#c062f5', 6.5, '#fbdcff');
@@ -248,7 +271,12 @@
       const m = O.malaAberta(c);
       return fundo(c, 'raios', '#b288ff', '#dcc2ff', '#6a35d0', 78, 58) + chao(c, 119, '#bf9bff', '#a678fa') + chaoSombra(70, 118, 62, 6, '#4a1ca8') +
         em(122, 82, 5, 1.02, O.cao(c)) + em(54, 117, 0, 1, m.tampa + m.base + em(17, -24, 7, 0.9, anima('espia', O.balao(c))));
-    }
+    },
+    // da meia de bebê à samba-canção gigante, na mesma corda
+    varal: (c) => fundo(c, 'raios', '#7ddf52', '#d2f98a', '#1f9e5a', 84, 60) + chao(c, 122, '#6fd64a', '#58c840') + chaoSombra(104, 126, 34, 4.5, '#1c7a3c') +
+      anima('vento', traco('M24 84H48Q56 84 56 77Q56 71 50 72M20 94H60M34 104H52Q58 104 58 109', '#fff', 3.4, 0.8)) + tubo('M-8 20Q80 42 168 18', '#fff', 3) +
+      O.pendurada(c, 66, 31, 2, 0.94, O.camiseta(c), [], 2) + O.pendurada(c, 40.5, 29, 3, 1, O.meia(c), [[40, 28, -5, 0.56]], 1) +
+      O.pendurada(c, 106.5, 28.5, -2, 0.94, O.samba(c), [[60, 30, 0, 0.56], [84, 30, -4, 0.62], [126, 26.5, 5, 0.62]])
   };
 
   /* ---------- cenas: tudo apoiado em y = 194 ---------- */
@@ -272,7 +300,17 @@
       // o fundo falso corre para fora da mala com o balão dentro
       em(166, 146, 0, 1.12, em(-60, 0, 0, 1, anima('gaveta', peca('M-38-26H40V-8H-38Z', '#5a2418') + em(-16, -22, -8, 1, anima('espia', O.balao(c))) + solido(c, caixa(-42, -17, 90, 17, 4), c.lin(['#ffc08a', '#d9743a', '#8a2f1c'], 0.2, 1), { e: 4, s: '#4a120c' }) + peca(bolinha(-22, -8.5, 3.4), '#ffe06a', 2.6))) + O.mala(c) + traco('M-46-20H46', T, 3) + traco('M-44-17.6H44', '#fff', 1.6, 0.5)) +
       anima('luz', cheio('M214 116L108 72V145H190L214 136Z', c.lin([['#fff6a0', 0, 0], ['#fff6a0', 1, 0.75]], 1, 0))) + em(236, 126, 0, 1.05, O.lanterna(c)) + mao(c, 256, 130, '#ffd79a', '#c87832') +
-      em(328, 147, 5, 0.86, O.carimbador(c)) + em(27, 147, -6, 0.72, O.passaporte(c))
+      em(328, 147, 5, 0.86, O.carimbador(c)) + em(27, 147, -6, 0.72, O.passaporte(c)),
+    // quintal: o Zé segura a menor e acabou preso no varal pelo topete
+    varal: (c) => tubo('M22 184V26M340 184V22', '#c8784a', 7, '#ffd98a') + tubo('M8 34H36M326 30H354', '#c8784a', 6, '#ffd98a') +
+      solido(c, 'M16 194C2 194 4 183 24 183Q100 175 180 176Q260 175 336 183C356 183 358 194 344 194Z', c.lin(['#b8f266', '#3fb84a', '#127a48'], 0, 1), { e: 3.5, s: '#0b4a3c' }) +
+      chaoSombra(290, 185, 46, 3.6, '#0f6a3c') + chaoSombra(84, 188, 50, 4, '#0f6a3c') + O.capim(30, 186, 0.8, '#58cc46') + O.capim(218, 184, 0.7, '#58cc46') + O.capim(338, 186, 0.9, '#58cc46') +
+      tubo('M22 36Q190 62 340 32', '#fff', 3.4) +
+      O.pendurada(c, 221, 49, 0, 1.12, O.camiseta(c), [[204, 48, -3, 0.72]], 2) +
+      O.pendurada(c, 285, 45, -3, 1.42, O.samba(c), [[246, 47, -5, 0.8], [317, 40, 4, 0.8]]) +
+      em(28, 40, 0, 0.55, zeCorpo(c)) + em(185, 143, 5, 1.2, anima('balanca', O.meia(c), 1)) +
+      solido(c, 'M114 152C128 144 146 143 160 138C168 133 179 136 177 143C182 145 181 151 174 152C176 158 168 161 162 158C148 170 130 179 116 176C102 173 102 158 114 152Z', asa(c), { e: 4 }) +
+      '<g transform="translate(24 40) rotate(-6 64 50) scale(.57)">' + zeCabeca(c, 1) + '</g>' + em(83, 50, -6, 0.8, O.pregador(c))
   };
 
   const PECA = {
@@ -282,7 +320,8 @@
       // mão de pare
       '<g transform="translate(1 4)">' + ['#1b1030', '#f0344e'].map((k, i) => '<g stroke="' + k + '" stroke-width="' + (i ? 7 : 13) + '"><path d="M-12 6V-20M-4 4V-27M4 4V-26M12 6V-19M-20 2Q-19 10-12 16"/><path d="M-11 6H11V14Q9 22 0 22Q-9 22-11 14Z" fill="' + k + '"/></g>').join('') + '</g>' + gota(-76, -31, -34, 0.9)))],
     passou: [220, 160, (c) => chaoSombra(112, 146, 74, 7) + anima('vento', traco('M14 66H38M10 90H34M18 114H38', T, 9) + traco('M14 66H38M10 90H34M18 114H38', '#ffd63b', 4.4)) + em(112, 138, 0, 1, anima('anda', em(0, -4, 6, 1.32, O.mala(c, 1)))) + em(172, 50, 10, 1, anima('pulsa', O.selo(c, 33)))],
-    megafone: [160, 130, (c) => em(50, 74, -10, 1.45, anima('grita', O.megafone(c))) + O.berro(126, 46, 1.05, -10, '#ffd63b')]
+    megafone: [160, 130, (c) => em(50, 74, -10, 1.45, anima('grita', O.megafone(c))) + O.berro(126, 46, 1.05, -10, '#ffd63b')],
+    prendedor: [42, 54, (c) => em(21, 38, 0, 1, O.pregador(c))]
   };
 
   /* ---------- API ---------- */

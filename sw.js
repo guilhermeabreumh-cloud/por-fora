@@ -1,10 +1,10 @@
 // Guarda o jogo no aparelho para funcionar sem internet.
 // Ao publicar uma mudança, troque o número da versão.
-const CACHE = 'porfora-v12';
+const CACHE = 'porfora-v13';
 const THEMES = ['futebol', 'games', 'esportes', 'musica', 'lugares', 'paises', 'profissoes', 'filmes', 'comida', 'animais', 'desenhos', 'casa', 'brasil', 'festa18'];
 // Outros jogos: ponha aqui o id de cada um que tiver js/jogos/ID.js e css/jogos/ID.css.
 // Um arquivo que não existe derruba a instalação inteira.
-const JOGOS = ['camelos', 'bico', 'contrabando'];
+const JOGOS = ['camelos', 'bico', 'contrabando', 'varal'];
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/arte.css', 'css/cenas.css', 'css/arte-jogos.css',
   'js/art.js', 'js/cenas.js', 'js/arte-jogos.js', 'js/jogos/conteudo.js', 'js/engine.js', 'js/store.js', 'js/sound.js', 'js/app.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-180.png',

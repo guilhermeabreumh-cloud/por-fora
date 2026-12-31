@@ -71,8 +71,9 @@
   }
   // Sem acento, maiúscula nem plural simples: "Elefantes" e "elefante" dão na mesma.
   const singular = (t) => t.replace(/oes$/, 'ao').replace(/([aeou])is$/, '$1l').replace(/ns$/, 'm').replace(/([rz])es?$/, '$1').replace(/s$/, '');
-  const simples = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(singular).join(' ');
-  const entrega = (pergunta, palavras) => palavras.some((w) => simples(pergunta).includes(simples(w)));
+  const simples = (s, forma = singular) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(forma).join(' ');
+  const crua = (t) => t; // "heróis" não vem de "herol": compara também sem mexer no plural
+  const entrega = (pergunta, palavras) => palavras.some((w) => [singular, crua].some((f) => simples(pergunta, f).includes(simples(w, f))));
   // A pergunta não pode entregar a palavra de ninguém que ainda vai jogar, nem de quem responde.
   function novaPergunta(p, m, turn) {
     const itens = lista().perguntas.map((w) => ({ w }));

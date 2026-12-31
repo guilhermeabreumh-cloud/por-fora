@@ -213,7 +213,7 @@
     tela.innerHTML = html;
     travar(/resultado$|^podio$/.test(name) ? 1000 : 550);
     if (name !== 'inicio') ensureGuard();
-    const title = $('.titulo');
+    const title = $('.titulo[tabindex="-1"]') || $('.titulo');
     if (title && title.tabIndex === -1) title.focus({ preventScroll: true });
   }
 
@@ -704,6 +704,16 @@
   let largura = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== largura) { largura = innerWidth; fecharCarta(); } }); // girou o aparelho
   // Enter preso não repete o clique.
+  // O teclado do celular cobre a página sem encolhê-la: o app encolhe junto, para o botão de baixo continuar à mão.
+  const vista = g.visualViewport;
+  if (vista) vista.addEventListener('resize', () => {
+    const abriu = vista.scale < 1.05 && document.documentElement.clientHeight - vista.height > 120;
+    app.style.height = abriu ? `${vista.height}px` : '';
+    if (!abriu) return;
+    scrollTo(0, 0);
+    const campo = document.activeElement;
+    if (campo && campo.matches('.screen .campo')) campo.scrollIntoView({ block: 'center' });
+  });
   addEventListener('keydown', (e) => { if (e.repeat && e.key === 'Enter' && e.target.closest('button')) e.preventDefault(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) fecharCarta();
